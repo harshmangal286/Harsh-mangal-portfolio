@@ -1,0 +1,6 @@
+{
+  "name": "Harsh Mangal Portfolio",
+  "description": "Premium, responsive personal portfolio for Harsh Mangal showcasing AI, Cloud, and Full Stack achievements.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
