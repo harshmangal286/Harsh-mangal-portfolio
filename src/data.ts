@@ -3,366 +3,474 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { Project, Experience, SkillCategory, Certification, Achievement, Testimonial, TechLogos } from './types';
+import {
+  NavSection,
+  PersonalInfo,
+  CoreDimension,
+  OperatingPrinciple,
+  LeadershipExperience,
+  MuAnantCaseStudy,
+  ClarifuseCaseStudy,
+  ProjectItem,
+  TimelineEntry,
+  NowArea,
+} from './types';
 
-export const personalInfo = {
+export const navSections: NavSection[] = [
+  { id: 'intro', label: 'Introduction' },
+  { id: 'journey', label: 'My Journey' },
+  { id: 'experience', label: 'Experience & Leadership' },
+  { id: 'projects', label: "What I've Built" },
+  { id: 'clarifuse', label: 'Clarifuse' },
+  { id: 'now-contact', label: 'Now & Contact' },
+];
+
+export const personalInfo: PersonalInfo = {
   name: 'Harsh Mangal',
-  role: 'AI Engineer & Cloud Architect',
-  tagline: 'Building AI-powered products that solve real-world problems.',
-  bio: 'I am a Computer Science Engineering student specializing in Artificial Intelligence. I enjoy building AI applications, scalable web platforms, cloud-native solutions, and developer tools. My interests include Generative AI, LLMs, AWS Cloud, Backend Engineering, and Product Development.',
-  resumeUrl: '#', // In production, this can point to a file or GDrive link
+  tagline: 'AI Engineer in Progress. Product Thinker. Initiative Builder.',
+  role: 'B.Tech CSE (AI) · 4th Semester',
+  degree: 'B.Tech in Computer Science and Engineering (Artificial Intelligence)',
+  university: 'Mandsaur University, Madhya Pradesh',
+  academicDuration: '2024–2028',
+  currentSemester: '4th Semester',
+  location: 'Madhya Pradesh, India',
+  currentLeadership: 'Core Lead, Training & Placement Committee',
+  previousLeadership: 'Technical TPO Head',
+  internship: 'LLM Post-Training Intern at EtharaAI',
+  internshipDuration: '6 February 2026 – 12 May 2026',
+  awsRecognition: 'Selected as AWS Student Builder Campus Leader 2026',
+  majorInitiative: 'Clarifuse',
+  majorEventLeadership: 'MU ANANT 1.0',
+  email: 'harshmangal286@gmail.com',
   githubUrl: 'https://github.com/harshmangal286',
   linkedinUrl: 'https://linkedin.com/in/harshmangal',
-  email: 'harshmangal286@gmail.com',
-  location: 'Indore, India',
-  profileImage: 'https://picsum.photos/seed/harshmangal/400/400',
-  titles: ['AI Engineer', 'Cloud Enthusiast', 'AWS Student Builder Campus Leader', 'Full Stack Developer']
+  introSummary:
+    "I'm Harsh Mangal, a Computer Science and Engineering student specializing in Artificial Intelligence at Mandsaur University. My interests lie at the intersection of AI engineering, product thinking, and organizational problem-solving. From experimenting with LLM-based systems to building student-focused initiatives and leading campus operations, I enjoy understanding problems, exploring possibilities, and turning ideas into practical outcomes.",
 };
 
-export const projects: Project[] = [
+export const coreDimensions: CoreDimension[] = [
   {
-    id: 'ai-document-summarizer',
-    title: 'AI Document Summarizer',
-    description: 'An advanced document summarization and insights platform utilizing LLMs to extract key takeaways, action items, and structural themes from complex documents.',
-    problem: 'Manual analysis of lengthy PDFs, academic papers, and multi-page corporate reports is extremely time-consuming, resulting in information overload and delayed insights.',
-    solution: 'Engineered a chunking and vector embeddings pipeline with semantic overlap, orchestrated using modern LLMs to generate structured hierarchical summaries, combined with interactive semantic search and question-answering over documents.',
-    techStack: ['Python', 'FastAPI', 'React', 'Tailwind CSS', 'Gemini API', 'Pinecone'],
-    features: ['Hierarchical recursive summarization', 'Semantic document Q&A chatbot', 'Automated citation and source mapping', 'Exportable executive briefs (PDF/Markdown)'],
-    githubUrl: 'https://github.com/harshmangal286/ai-document-summarizer',
-    liveUrl: 'https://ai-summarizer.demo.dev',
-    imageUrl: 'https://picsum.photos/seed/summarizer/800/500',
-    category: 'AI/ML'
+    id: 'ai-engineering',
+    title: 'AI & Engineering',
+    subtitle: 'Practical systems, model experimentation, and robust backend engineering',
+    focusAreas: [
+      'LLM post-training workflows and instruction testing',
+      'AI-enabled application development',
+      'Backend engineering (FastAPI, Python, Node.js)',
+      'Clean modular software architecture',
+      'Practical experimentation with modern AI models',
+    ],
+    summary:
+      'Grounded in building software that works. Exploring model behavior, data extraction pipelines, and backend architectures that turn AI capabilities into reliable user tools.',
   },
   {
-    id: 'background-remover',
-    title: 'Precision AI Background Remover',
-    description: 'A high-performance client-side utility leveraging computer vision models to perform pixel-precise subject isolation and background removal instantly in the browser.',
-    problem: 'Traditional background removal methods require heavy desktop editing software or slow, expensive, and privacy-invasive server-side API processing.',
-    solution: 'Implemented a WASM-accelerated WebGL inference pipeline utilizing lightweight neural segmentation models. Image processing occurs entirely client-side, achieving zero server cost and maximum privacy.',
-    techStack: ['React', 'TypeScript', 'WASM', 'Web Workers', 'Tailwind CSS'],
-    features: ['High-throughput batch image processing', 'Zero-server-latency canvas pipeline', 'Intelligent border feathering and touch-up brush', 'High-resolution lossless image export'],
-    githubUrl: 'https://github.com/harshmangal286/background-remover',
-    liveUrl: 'https://bg-remover.demo.dev',
-    imageUrl: 'https://picsum.photos/seed/bgremove/800/500',
-    category: 'DevTools'
+    id: 'product-thinking',
+    title: 'Product & Problem Solving',
+    subtitle: 'Validating needs, product exploration, and user-centric problem discovery',
+    focusAreas: [
+      'Clarifuse product exploration journey',
+      'Distinguishing real friction from user assumptions',
+      'Observational problem discovery on campus',
+      'Iterative wireframing and user conversations',
+      'Translating ambiguous needs into actionable features',
+    ],
+    summary:
+      'Starting with the human problem rather than jumping straight to code. Investigating why existing tools leave users confused, testing assumptions through dialogue, and shaping clear product directions.',
   },
   {
-    id: 'operation-scheduler',
-    title: 'Operation Scheduler Engine',
-    description: 'An enterprise task-allocation and workforce scheduling platform using heuristic genetic algorithms to maximize operational throughput.',
-    problem: 'Manual planning of manufacturing and logistical shifts leads to severe schedule conflicts, bottlenecked resources, and extensive operational idle time.',
-    solution: 'Developed a constraint-satisfaction optimization engine that automatically allocates machinery and personnel shifts based on dynamic throughput demands, reducing idle time by up to 28%.',
-    techStack: ['Python', 'FastAPI', 'TypeScript', 'React', 'PostgreSQL', 'Docker'],
-    features: ['Dynamic interactive Gantt timelines', 'Constraint-solving genetic heuristic algorithms', 'Automatic conflict-resolution warnings', 'Real-time Server-Sent Events updates'],
-    githubUrl: 'https://github.com/harshmangal286/operation-scheduler',
-    liveUrl: 'https://scheduler.demo.dev',
-    imageUrl: 'https://picsum.photos/seed/scheduler/800/500',
-    category: 'Full-Stack'
+    id: 'leadership-execution',
+    title: 'Leadership & Execution',
+    subtitle: 'Institutional ownership, campus initiatives, and operational delivery',
+    focusAreas: [
+      'Core Lead, Training & Placement Committee',
+      'AWS Student Builder Campus Leader 2026',
+      'Lead Student Organizer for MU ANANT 1.0',
+      'Peer mentorship and technical workshop coordination',
+      'Managing logistics, timelines, and volunteer teams',
+    ],
+    summary:
+      'Stepping forward to organize and execute institutional initiatives. Coordinating diverse student teams, taking responsibility under deadline pressure, and turning plans into delivered outcomes.',
+  },
+];
+
+export const operatingPrinciples: OperatingPrinciple[] = [
+  {
+    id: 'problem-perception',
+    number: '01',
+    title: 'Problem Perception',
+    summary:
+      'Looking closely at everyday friction and understanding the root issue before writing code.',
+    inPractice:
+      'Spending time talking with peers and observing where confusion repeatedly occurs, rather than building solutions based on personal assumptions.',
   },
   {
-    id: 'mu-growth-portal',
-    title: 'MU Growth Portal',
-    description: 'An institutional gamified learning management system and developer ecosystem engineered for university students to master cloud computing.',
-    problem: 'University campuses lack localized peer collaboration channels, streamlined curriculum roadmaps, and central tracking for cloud engineering readiness.',
-    solution: 'Designed and launched a cloud education dashboard providing automated AWS-aligned study guides, structured mock challenges, and live competitive peer tracking.',
-    techStack: ['Next.js', 'TypeScript', 'Firebase', 'Tailwind CSS', 'Recharts'],
-    features: ['Gamified skill badge milestones', 'Interactive global campus leaderboards', 'Automated mock-exam performance analytics', 'Collaborative peer group portals'],
-    githubUrl: 'https://github.com/harshmangal286/mu-growth-portal',
-    liveUrl: 'https://mu-growth.edu',
-    imageUrl: 'https://picsum.photos/seed/growthportal/800/500',
-    category: 'Cloud'
+    id: 'decision-making',
+    number: '02',
+    title: 'Decision Making & Prioritization',
+    summary:
+      'Evaluating technical and logistical trade-offs with realistic timelines and focus.',
+    inPractice:
+      'Balancing coursework, internship milestones, and campus responsibilities by choosing simpler, reliable tools over unnecessary architectural complexity.',
+  },
+  {
+    id: 'learning',
+    number: '03',
+    title: 'Learning & Domain Exploration',
+    summary:
+      'Combining technical documentation, hands-on experimentation, and guidance from experienced peers.',
+    inPractice:
+      'Using AI tools as research accelerators without bypassing foundational comprehension, and actively seeking counsel from faculty and seniors on unfamiliar challenges.',
+  },
+  {
+    id: 'ownership',
+    number: '04',
+    title: 'Ownership & Accountability',
+    summary:
+      'Following through on commitments, supporting team members, and owning the eventual outcome.',
+    inPractice:
+      'Treating responsibilities as personal commitments, stepping in to resolve unglamorous logistical bottlenecks, and ensuring collective efforts reach completion.',
+  },
+  {
+    id: 'adaptability',
+    number: '05',
+    title: 'Adaptability & Intellectual Humility',
+    summary:
+      'Holding assumptions lightly and adjusting course when feedback or reality demands it.',
+    inPractice:
+      'Welcoming constructive critique, acknowledging when an initial direction misses the mark, and treating setbacks as empirical data for the next iteration.',
+  },
+];
+
+export const leadershipExperiences: LeadershipExperience[] = [
+  {
+    id: 'training-placement-core-lead',
+    title: 'Training & Placement Leadership',
+    role: 'Core Lead, Training & Placement Committee',
+    organization: 'Mandsaur University',
+    period: '2025 – Present',
+    typeBadge: 'Institutional Leadership',
+    summary:
+      'Serving as Core Lead for the Training & Placement Committee, coordinating corporate placement readiness, organizing student preparation tracks, and bridging communication between departmental faculty, recruiters, and the student body.',
+    responsibilities: [
+      'Organize technical readiness bootcamps covering DSA, core CS subjects, and practical interview preparation.',
+      'Coordinate on-campus recruitment schedules and placement logistics for visiting corporate drives.',
+      'Mentor junior students on technical interview formats and resume structuring.',
+      'Previous historical experience: Served as Technical TPO Head, focusing on departmental technical aptitude sessions.',
+    ],
+    scaleAndContext: 'University-wide student cohort across engineering streams.',
+    keyTakeaway:
+      'Technical capabilities in a cohort matter most when matched with clear communication, realistic expectations, and structured preparation paths.',
+  },
+  {
+    id: 'ethara-ai-internship',
+    title: 'LLM Post-Training Internship',
+    role: 'LLM Post-Training Intern',
+    organization: 'EtharaAI',
+    period: '6 February 2026 – 12 May 2026',
+    typeBadge: 'Applied AI Internship',
+    summary:
+      'Contributed as an LLM Post-Training Intern at EtharaAI, working within the post-training and data engineering workflow. Gained direct exposure to the empirical discipline of dataset curation, prompt compliance evaluation, and automated benchmarking.',
+    responsibilities: [
+      'Assisted in curating and filtering instruction-tuning datasets for specialized task adaptation.',
+      'Conducted qualitative audits and benchmark evaluations to test model adherence to structured outputs.',
+      'Participated in synthetic data quality reviews and pipeline evaluation checks alongside engineering mentors.',
+      'Gained grounded practical exposure to post-training dynamics beyond surface-level API prompting.',
+    ],
+    scaleAndContext: 'Applied engineering internship under the guidance of senior AI engineers.',
+    keyTakeaway:
+      'Applied AI performance depends heavily on the rigor and cleanliness of data curation and systematic evaluation pipelines.',
+  },
+  {
+    id: 'aws-student-builder',
+    title: 'AWS Campus Leadership',
+    role: 'AWS Student Builder Campus Leader 2026',
+    organization: 'Amazon Web Services (AWS)',
+    period: '2026 Program Year',
+    typeBadge: 'Campus Ambassador',
+    summary:
+      'Selected as AWS Student Builder Campus Leader 2026 to represent cloud learning initiatives on campus. Focused on demystifying cloud fundamentals and leading interactive peer workshops.',
+    responsibilities: [
+      'Organize and lead hands-on campus workshops covering AWS cloud basics, EC2, S3, and serverless concepts.',
+      'Facilitate peer learning groups to help classmates navigate AWS skill tracks and foundational cloud certifications.',
+      'Build public technical communication confidence by presenting demonstrations to large student audiences.',
+    ],
+    scaleAndContext: 'Official 2026 campus builder program representing Mandsaur University.',
+    keyTakeaway:
+      'Effective technical communication requires stripping away jargon and helping peers make their first successful deployment.',
+  },
+];
+
+export const muAnantCaseStudy: MuAnantCaseStudy = {
+  title: 'MU ANANT 1.0 — University Innovation & Hackathon Initiative',
+  tagline: 'Kuch Karke Dikhana Hai.',
+  period: 'September – October 2026',
+  scope: 'University-wide innovation initiative culminating in a 36-hour physical hackathon',
+  teamsCount: 40,
+  projectsCount: 25,
+  hackathonDurationHours: 36,
+  problemContext:
+    'While students at Mandsaur University possessed technical curiosity, there was a noticeable lack of a high-energy, structured platform where students across years could collaborate, build functional prototypes under deadline constraints, and present ideas to technical evaluators.',
+  objectives: [
+    'Create an institutional hackathon culture that transitions students from theory to tangible project creation.',
+    'Provide first-year and junior students a collaborative forum to build alongside experienced peers.',
+    'Generate working, evaluated project prototypes over an intensive 36-hour sprint.',
+  ],
+  planningAndExecution:
+    'I took substantial student leadership responsibility for helping execute the initiative across its multi-week timeline. From September through October 2026, our organizing team coordinated student outreach, conducted registration orientations, scheduled mentor checkpoint reviews, managed lab venue logistics, and oversaw the physical 36-hour hackathon.',
+  teamCoordination:
+    'A central aspect of this experience was working closely with first-year student volunteers who were eager to contribute but had no prior event-management experience. I had to learn many aspects of university-level event operations on the fly while delegating tasks, establishing communication channels, and keeping team morale steady.',
+  operationalChallenges:
+    'Navigating unpredictable logistics: unexpected lab power/network fluctuations during overnight sprints, managing participant meals and rest spaces, handling last-minute schedule adjustments, and keeping volunteer shifts staffed across 36 continuous hours.',
+  participantManagement:
+    'Supported 40 participating teams through registration, problem-track selection, overnight technical troubleshooting, mentor reviews, and the final presentation judging rounds.',
+  finalOutcomes: [
+    '40 participating teams competed in the main 36-hour hackathon.',
+    '25 functional project prototypes were delivered and evaluated by departmental faculty and judges.',
+    'Established a proven operational framework and student volunteer corps for future campus hackathons.',
+  ],
+  lessonsLearned: [
+    'Taking responsibility in unfamiliar situations requires asking for guidance without hesitation and learning through execution.',
+    'Working with first-year volunteers requires patience, clear boundary definitions, and supportive mentorship.',
+    'Large initiatives succeed through relentless attention to unglamorous operational details.',
+    'Collective achievements rely on acknowledging every team member’s contribution rather than claiming individual credit.',
+  ],
+};
+
+export const clarifuseCaseStudy: ClarifuseCaseStudy = {
+  title: 'Clarifuse — From Career Confusion to Career Clarity',
+  tagline: 'An observation-driven exploration of student career intelligence and readiness',
+  category: 'Product Exploration • Career Intelligence • Initiative Building',
+  originContext:
+    'Clarifuse emerged from an observation I repeatedly encountered through my involvement in student placement activities: students were surrounded by information, resources, roadmaps, and advice, yet many struggled to understand what they should actually do next.',
+  problemStatement:
+    "The problem wasn't simply a lack of resources. It was the absence of contextual guidance. Students had access to dozens of tutorial playlists and generic roadmaps, but had no reliable way to assess their current readiness, identify specific skill gaps, or understand what steps genuinely mattered for their personal career goals.",
+  explorationJourney:
+    'What began as an observation gradually evolved into an exploration of a career intelligence platform designed to help students understand their current position, identify skill gaps, and navigate their professional development with greater clarity. I brought together a core group of 6–8 classmates to explore the problem, map student journeys, and test concept prototypes.',
+  keyAreasExplored: [
+    {
+      area: 'Student Career Intelligence & Readiness',
+      description:
+        'Investigating methods to help students assess their real-world technical readiness beyond self-reported checklists.',
+    },
+    {
+      area: 'Personalized Guidance & Skill-Gap Identification',
+      description:
+        'Exploring how contextual diagnostic questions can highlight specific missing competencies and recommend focused next steps.',
+    },
+    {
+      area: 'Structured Learning & Development Pathways',
+      description:
+        'Designing modular milestone roadmaps that prioritize depth over exhaustive link collections.',
+    },
+    {
+      area: 'Team Coordination & Initiative Development',
+      description:
+        'Managing the practical complexities of coordinating student peers with varying academic schedules, motivations, and working styles.',
+    },
+  ],
+  lessonsLearned: [
+    'Understanding the problem thoroughly is far more important than immediately building software.',
+    'User conversations are essential for validating assumptions before committing to technical architecture.',
+    'Building a team requires understanding people, their availability, and their personal motivations.',
+    'Execution requires consistent alignment and realistic, bite-sized milestones.',
+  ],
+  currentStatus:
+    'Clarifuse is an ongoing product exploration and development journey. It is intentionally presented as an exploratory initiative and learning experience, not as a commercially launched or profitable enterprise.',
+};
+
+export const projectItems: ProjectItem[] = [
+  {
+    id: 'document-summarizer',
+    title: 'Document Summarizer',
+    tagline: 'Multi-format document text extraction and hierarchical summarization engine',
+    stage: 'Completed Project',
+    category: 'AI / Document Processing',
+    technologies: ['React', 'FastAPI', 'Python', 'PyPDF2', 'pdfplumber', 'python-docx'],
+    technicalFocus:
+      'Document parsing, multi-page text extraction, backend processing, and structured summary generation.',
+    architectureDescription:
+      'Engineered a modular FastAPI backend that ingests PDFs and Word documents, handles multi-column text extraction via pdfplumber and PyPDF2, and chunks content logically for LLM summarization. The frontend provides document section previews, progress indicators, and exportable executive briefs.',
+    individualContribution:
+      'Designed and implemented the complete FastAPI extraction pipeline, handling file parsing exceptions, text normalization, and the React preview interface.',
+    challengesAndTradeoffs:
+      'Balancing extraction speed against formatting fidelity in multi-column PDF layouts. Choosing pdfplumber for complex tables while falling back to PyPDF2 for raw text performance.',
+    lessonsLearned:
+      'Document processing is heavily dependent on data hygiene. Clean text preprocessing determines summary quality far more than prompt phrasing.',
+    githubUrl: 'https://github.com/harshmangal286',
+  },
+  {
+    id: 'ai-background-remover',
+    title: 'AI Background Remover',
+    tagline: 'Deep learning-based image segmentation and subject isolation utility',
+    stage: 'Working Prototype',
+    category: 'Computer Vision',
+    technologies: ['Python', 'rembg', 'YOLOv8', 'BiRefNet'],
+    technicalFocus:
+      'Neural image segmentation, background isolation, and model comparison across edge-detection scenarios.',
+    architectureDescription:
+      'A Python-based image processing service exploring modern deep learning segmentation models (rembg with BiRefNet and YOLOv8 segmentation). Evaluates border feathering, edge sharpness around complex hair/fur textures, and latency differences across model weights.',
+    individualContribution:
+      'Configured the model inference pipeline, benchmarked segmentation quality across diverse test image sets, and implemented automated alpha matte post-processing.',
+    challengesAndTradeoffs:
+      'Managing GPU/CPU memory consumption during high-resolution batch processing. Selecting lightweight models for fast turnaround while using heavier BiRefNet weights for fine details.',
+    lessonsLearned:
+      'Computer vision models require tailored post-processing (alpha matting and erosion) to turn raw masks into usable graphical assets.',
+    githubUrl: 'https://github.com/harshmangal286',
   },
   {
     id: 'bizpilot-ai',
-    title: 'BizPilot AI Suite',
-    description: 'A multi-agent marketing automation suite that empowers early-stage founders to draft campaigns, target audiences, and generate assets with zero overhead.',
-    problem: 'Solo-founders and micro-startups spend over 15 hours a week handling redundant digital marketing content, audience segmenting, and sales outreach.',
-    solution: 'Crafted an automated orchestrator using cooperative AI agents. Users input a product description, and the system generates target personas, drafts cold outreach email drip funnels, and creates optimized ad copy.',
-    techStack: ['React', 'Tailwind CSS', 'Node.js', 'Express', 'OpenAI API', 'Redis'],
-    features: ['Cooperative multi-agent campaign planner', 'Semantic audience segmentation analysis', 'Autonomous email outreach sequence drafting', 'Instant brand asset mockup builder'],
-    githubUrl: 'https://github.com/harshmangal286/bizpilot-ai',
-    liveUrl: 'https://bizpilot.demo.dev',
-    imageUrl: 'https://picsum.photos/seed/bizpilot/800/500',
-    category: 'AI/ML'
+    title: 'BizPilot AI',
+    tagline: 'AI-assisted financial insights and structured business analysis dashboard',
+    stage: 'Working Prototype',
+    category: 'AI / Financial Insights',
+    technologies: ['Next.js', 'React', 'Gemini API', 'Vercel AI Gateway'],
+    technicalFocus:
+      'Structured LLM prompting, deterministic response validation, and interactive financial metric visualization.',
+    architectureDescription:
+      'Full-stack Next.js web application utilizing the Gemini API through Vercel AI Gateway. Analyzes business descriptions and financial inputs to generate structured breakdown reports, key KPI estimates, and cash flow risk observations.',
+    individualContribution:
+      'Built the Next.js UI, integrated Gemini structured JSON output schemas, and created responsive dashboard metric cards.',
+    challengesAndTradeoffs:
+      'Preventing model hallucination on numerical outputs by constraining LLM responses to strict JSON schemas with client-side recalculation checks.',
+    lessonsLearned:
+      'For analytical use cases, LLMs are best paired with deterministic validation layers rather than relying on the model alone for arithmetic.',
+    githubUrl: 'https://github.com/harshmangal286',
   },
   {
-    id: 'clarifuse',
-    title: 'Clarifuse Wiki Workspace',
-    description: 'A lightweight, offline-first collaborative documentation tool designed for technical teams to sync markdown knowledge bases directly with live API specs.',
-    problem: 'Technical wikis and developer guides age rapidly, separating documentation from live API updates and causing developer confusion.',
-    solution: 'Created an editor-centric wiki featuring interactive markdown editing with inline OpenAPI spec synchronization, enabling teams to query endpoints inside documentation.',
-    techStack: ['React', 'TypeScript', 'Tailwind CSS', 'Framer Motion', 'SQLite'],
-    features: ['Block-based editor with instant slash-commands', 'Live OpenAPI schema parser and query visualizer', 'Bi-directional mindmap knowledge generation', 'Robust local-first indexing for offline work'],
-    githubUrl: 'https://github.com/harshmangal286/clarifuse',
-    liveUrl: 'https://clarifuse.demo.dev',
-    imageUrl: 'https://picsum.photos/seed/clarifuse/800/500',
-    category: 'DevTools'
+    id: 'scalency-ai',
+    title: 'Scalency.ai Contribution',
+    tagline: 'Backend asynchronous job pipelines and marketplace integration workflows',
+    stage: 'Client Work Contribution',
+    category: 'Backend Systems',
+    technologies: ['PostgreSQL', 'Redis', 'Celery', 'Docker', 'Vinted Integration'],
+    technicalFocus:
+      'Asynchronous task processing, third-party marketplace API integrations, and robust data persistence.',
+    architectureDescription:
+      'Contributed to the backend architecture for a production client system. Configured Celery worker queues backed by Redis to handle scheduled asynchronous marketplace data syncs and integrated PostgreSQL persistence with Docker containerization.',
+    individualContribution:
+      'Assisted in implementing marketplace sync tasks, resolving worker concurrency bottlenecks, and writing structured database queries.',
+    challengesAndTradeoffs:
+      'Handling external marketplace rate-limiting gracefully without dropping scheduled synchronization jobs in Celery queues.',
+    lessonsLearned:
+      'Production backend engineering requires defensive programming: handling network timeouts, idempotent task retries, and clean logging.',
   },
   {
-    id: 'scalency-ai-contributions',
-    title: 'Scalency AI SDK Enhancements',
-    description: 'Core architectural and open-source infrastructure optimizations for the Scalency AI agent ecosystem, specifically improving prompt pipelines and latency.',
-    problem: 'High token overhead, model-call latency, and untrustworthy structural outputs reduce the reliability of agent workflows in production.',
-    solution: 'Contributed optimized semantic cache middleware and deterministic JSON parser templates to the open-source SDK, saving up to 35% in token consumption costs.',
-    techStack: ['Python', 'TypeScript', 'LangChain', 'Redis', 'GitHub Actions'],
-    features: ['High-performance semantic query caching', 'Deterministic structural output schema validation', 'Low-latency prompt pipeline optimizations'],
-    githubUrl: 'https://github.com/harshmangal286/scalency-ai-contrib',
-    liveUrl: 'https://scalency.ai',
-    imageUrl: 'https://picsum.photos/seed/scalency/800/500',
-    category: 'Enterprise'
-  }
+    id: 'webrtc-video-chat',
+    title: 'WebRTC Video Chat',
+    tagline: 'Peer-to-peer browser-based real-time communication experiment',
+    stage: 'Technical Experiment',
+    category: 'Real-Time Networking',
+    technologies: ['React', 'WebRTC', 'STUN/TURN', 'Node.js Signaling'],
+    technicalFocus:
+      'Direct peer-to-peer audio/video connection establishment, SDP handshakes, and NAT traversal.',
+    architectureDescription:
+      'A real-time communication prototype implementing direct browser-to-browser media streaming. Uses a lightweight signaling mechanism for SDP exchange and STUN/TURN fallback for NAT traversal across varied network topographies.',
+    individualContribution:
+      'Implemented the WebRTC peer connection lifecycle in React, managing local media streams, ICE candidate exchange, and in-call controls.',
+    challengesAndTradeoffs:
+      'Handling connection renegotiation when network interfaces switch and ensuring reliable connection setup behind restrictive network firewalls.',
+    lessonsLearned:
+      'Real-time networking is fundamentally an exercise in state synchronization and managing transient network failures.',
+    githubUrl: 'https://github.com/harshmangal286',
+  },
 ];
 
-export const experiences: Experience[] = [
+export const timelineEntries: TimelineEntry[] = [
   {
-    id: 'ethara-ai',
-    role: 'LLM Post Training Intern',
-    company: 'Ethara AI',
-    logoText: 'EA',
-    period: 'June 2025 - Present',
-    type: 'Internship',
-    stipend: '₹70,000 / month',
-    recommendationUrl: '#',
-    location: 'Remote',
-    achievements: [
-      'Spearheaded the fine-tuning and post-training alignment (RLHF/DPO/PPO) of a specialized 7B parameter Arabic LLM, optimizing instruction compliance.',
-      'Constructed highly robust synthetic instruction datasets for programming and complex math reasoning, raising academic benchmark accuracy scores by 8%.',
-      'Developed low-latency synthetic data pipelines with automated LLM-as-a-judge validation frameworks, eliminating manual qualitative auditing.',
-      'Optimized tokenization architectures and prompt templates for low-resource languages, reducing inference token waste by 14%.'
-    ],
-    skillsGained: ['LLM Fine-Tuning', 'Synthetic Data Pipelines', 'RLHF/DPO/PPO', 'PyTorch', 'Hugging Face', 'Evaluation Suites']
+    id: 'mu-cse-ai',
+    period: '2024–2028',
+    title: 'B.Tech in Computer Science and Engineering (Artificial Intelligence)',
+    designationOrType: 'Undergraduate Degree · 4th Semester',
+    organization: 'Mandsaur University, Madhya Pradesh',
+    description:
+      'Pursuing an AI-specialized engineering curriculum. Developing foundational competencies in algorithms, data structures, applied mathematics, database management, and machine learning principles.',
+    category: 'Academics',
   },
   {
-    id: 'aws-leader',
-    role: 'AWS Student Builder Campus Leader',
-    company: 'Amazon Web Services (AWS)',
-    logoText: 'AWS',
-    period: 'Sep 2024 - Present',
-    type: 'Leadership',
-    location: 'Medi-Caps University',
-    achievements: [
-      'Appointed as official campus ambassador by the AWS Developer Relations division to promote cloud technology training among 2,000+ students.',
-      'Organized 6 large-scale technical bootcamps on Cloud Architecture, Serverless Workloads (AWS Lambda, Gateway), and AI (Amazon Bedrock).',
-      'Coached and guided 150+ students in successfully achieving official AWS Cloud certifications, placing our campus in the nation’s top student chapters.',
-      'Designed and deployed an automated, cloud-hosted platform for student registration and resource sharing utilizing AWS Elastic Beanstalk and CloudFront.'
-    ],
-    skillsGained: ['Amazon Bedrock', 'Serverless Engineering', 'Cloud-Native Architecture', 'Technical Mentorship', 'Community Leadership']
+    id: 'engineering-exploration',
+    period: '2024–2025',
+    title: 'Engineering Exploration & Software Prototyping',
+    designationOrType: 'Independent Technical Exploration',
+    organization: 'Personal Engineering Lab',
+    description:
+      'Built hands-on software projects spanning full-stack web applications, document parsing pipelines, computer vision segmentation prototypes, and real-time WebRTC experiments.',
+    category: 'Engineering',
   },
   {
-    id: 'placement-coordinator',
-    role: 'Training & Placement Coordinator',
-    company: 'Medi-Caps University',
-    logoText: 'MU',
-    period: 'May 2024 - Present',
-    type: 'Volunteer',
-    location: 'Indore, India',
-    achievements: [
-      'Selected by department faculty to orchestrate industry relations and technical preparations for a graduating cohort of 800+ Computer Science students.',
-      'Formulated a structured technical curriculum covering DSA, SQL databases, and full-stack architecture, driving a 12% boost in recruitment success.',
-      'Coordinated on-campus recruitment events for enterprise corporations (TCS, Cognizant) and high-growth AI startups, managing complex corporate schedules.'
-    ],
-    skillsGained: ['Corporate Relations', 'Interview Mentorship', 'Aptitude Prep', 'Event Engineering', 'Public Speaking']
-  }
-];
-
-export const skillCategories: SkillCategory[] = [
-  {
-    id: 'ai-ml',
-    categoryName: 'AI & Machine Learning',
-    iconName: 'Brain',
-    skills: [
-      { name: 'Large Language Models (LLMs)', level: 90 },
-      { name: 'LLM Fine-Tuning & Alignment (DPO/PPO)', level: 85 },
-      { name: 'Prompt Engineering & RAG', level: 92 },
-      { name: 'Synthetic Data Generation', level: 88 },
-      { name: 'PyTorch & Hugging Face', level: 80 },
-      { name: 'LangChain & LlamaIndex', level: 90 }
-    ]
-  },
-  {
-    id: 'cloud-devops',
-    categoryName: 'Cloud & DevOps',
-    iconName: 'Cloud',
-    skills: [
-      { name: 'AWS Services (EC2, Lambda, Bedrock, S3)', level: 92 },
-      { name: 'Docker & Containerization', level: 85 },
-      { name: 'Google Cloud Platform (GCP)', level: 75 },
-      { name: 'CI/CD Pipelines (GitHub Actions)', level: 82 },
-      { name: 'Linux & Bash Scripting', level: 80 }
-    ]
-  },
-  {
-    id: 'backend',
-    categoryName: 'Backend Engineering',
-    iconName: 'Cpu',
-    skills: [
-      { name: 'Python (FastAPI, Flask)', level: 95 },
-      { name: 'Node.js & Express', level: 88 },
-      { name: 'RESTful APIs & WebSockets', level: 90 },
-      { name: 'PostgreSQL & SQL Databases', level: 86 },
-      { name: 'Redis & Caching Strategies', level: 80 },
-      { name: 'Firebase / Firestore', level: 88 }
-    ]
-  },
-  {
-    id: 'frontend',
-    categoryName: 'Frontend Development',
-    iconName: 'Layout',
-    skills: [
-      { name: 'React', level: 90 },
-      { name: 'Next.js', level: 85 },
-      { name: 'TypeScript', level: 88 },
-      { name: 'Tailwind CSS', level: 94 },
-      { name: 'Framer Motion', level: 82 },
-      { name: 'State Management (Zustand, Context)', level: 85 }
-    ]
-  }
-];
-
-export const certifications: Certification[] = [
-  {
-    id: 'aws-solutions-architect',
-    title: 'AWS Certified Solutions Architect – Associate',
-    issuer: 'AWS',
-    date: 'Dec 2024',
-    credentialId: 'AWS-ASA-998823',
-    verificationUrl: '#',
-    iconName: 'Award'
-  },
-  {
-    id: 'gcp-cloud-engineer',
-    title: 'Google Cloud Certified Associate Cloud Engineer',
-    issuer: 'Google Cloud',
-    date: 'Jan 2025',
-    credentialId: 'GCP-ACE-114422',
-    verificationUrl: '#',
-    iconName: 'Award'
-  },
-  {
-    id: 'ibm-ai-specialist',
-    title: 'IBM Artificial Intelligence Specialist',
-    issuer: 'IBM',
-    date: 'Oct 2024',
-    credentialId: 'IBM-AI-776655',
-    verificationUrl: '#',
-    iconName: 'Cpu'
-  },
-  {
-    id: 'hack2skill-mentor',
-    title: 'Generative AI Hackathon Technical Mentor',
-    issuer: 'Hack2Skill',
-    date: 'Nov 2024',
-    verificationUrl: '#',
-    iconName: 'Users'
-  },
-  {
-    id: 'postgres-advanced',
-    title: 'PostgreSQL Database Advanced Specialist',
-    issuer: 'SQL',
-    date: 'Aug 2024',
-    credentialId: 'SQL-DB-884433',
-    verificationUrl: '#',
-    iconName: 'Database'
-  }
-];
-
-export const achievements: Achievement[] = [
-  {
-    id: 'ach-1',
-    title: 'Winner of National AI Innovation Hackathon 2025',
-    category: 'Hackathon',
-    organization: 'Ministry of Education & AI Club',
-    description: 'Designed and engineered an AI-driven disaster response dispatcher using satellite visual model analysis and dynamic routing. Won 1st place out of 450 competing engineering teams.',
-    date: 'Feb 2025',
-    highlightText: '1st Place Winner'
-  },
-  {
-    id: 'ach-2',
-    title: 'Top 1% Rank in AWS Cloud Student Global Challenge',
-    category: 'Competition',
-    organization: 'Amazon Web Services',
-    description: 'Constructed an ultra-scalable, serverless multi-tenant backend architecture designed for massive user spikes while maintaining a strict resource billing limit.',
-    date: 'Oct 2024',
-    highlightText: 'Top 1% Global'
-  },
-  {
-    id: 'ach-3',
-    title: 'Outstanding Student Leadership Recognition',
+    id: 'technical-tpo-head',
+    period: '2024–2025',
+    title: 'Technical TPO Head',
+    designationOrType: 'Historical Leadership Designation',
+    organization: 'Training & Placement Cell, Mandsaur University',
+    description:
+      'Organized departmental technical training sessions, peer interview readiness practice, and aptitude prep workshops for engineering classmates.',
     category: 'Leadership',
-    organization: 'Medi-Caps University',
-    description: 'Awarded for pioneering academic tech initiatives, scaling AWS bootcamps, and providing coding mentoring to hundreds of campus students.',
-    date: 'May 2025',
-    highlightText: 'Distinguished Leader'
   },
   {
-    id: 'ach-4',
-    title: 'LangChain Ecosystem Open-Source Contributor',
-    category: 'Community',
-    organization: 'LangChain GitHub Organization',
-    description: 'Submitted and merged performance patches regarding memory utilization and context-aware text chunkers inside core Python and TS integrations.',
-    date: 'Ongoing',
-    highlightText: 'Core Patch Merged'
-  }
+    id: 'ethara-ai-intern',
+    period: '6 Feb 2026 – 12 May 2026',
+    title: 'LLM Post-Training Intern',
+    designationOrType: 'Applied Engineering Internship',
+    organization: 'EtharaAI',
+    description:
+      'Worked on post-training data curation, prompt compliance audits, instruction filtering, and evaluation benchmarking for specialized language model workflows.',
+    category: 'Internship',
+  },
+  {
+    id: 'aws-campus-leader',
+    period: '2026 Program Year',
+    title: 'AWS Student Builder Campus Leader 2026',
+    designationOrType: 'Official Campus Ambassador',
+    organization: 'Amazon Web Services (AWS)',
+    description:
+      'Selected to represent AWS cloud computing education on campus. Led hands-on workshops, cloud study groups, and technical demos to build peer cloud literacy.',
+    category: 'Leadership',
+  },
+  {
+    id: 'tp-core-lead',
+    period: '2025 – Present',
+    title: 'Core Lead, Training & Placement Committee',
+    designationOrType: 'Current Institutional Leadership',
+    organization: 'Mandsaur University',
+    description:
+      'Leading student placement preparation tracks, coordinating campus recruitment drives, and working closely with departmental faculty to prepare cohorts for technical interviews.',
+    category: 'Leadership',
+  },
+  {
+    id: 'mu-anant-lead',
+    period: 'Sep – Oct 2026',
+    title: 'MU ANANT 1.0 — University Hackathon Lead Organizer',
+    designationOrType: 'Major Leadership Experience',
+    organization: 'Mandsaur University',
+    description:
+      'Led the student organizing team for a 36-hour flagship campus hackathon. Coordinated 40 participating teams, mentored first-year volunteers, and delivered 25 working project outputs.',
+    category: 'Leadership',
+  },
 ];
 
-export const techLogos: TechLogos[] = [
-  { name: 'Python', iconName: 'Terminal', category: 'language' },
-  { name: 'TypeScript', iconName: 'FileCode', category: 'language' },
-  { name: 'React', iconName: 'LayoutGrid', category: 'frontend' },
-  { name: 'Next.js', iconName: 'Globe', category: 'frontend' },
-  { name: 'FastAPI', iconName: 'Zap', category: 'backend' },
-  { name: 'Node.js', iconName: 'Server', category: 'backend' },
-  { name: 'AWS', iconName: 'CloudLightning', category: 'cloud' },
-  { name: 'PostgreSQL', iconName: 'Database', category: 'backend' },
-  { name: 'Docker', iconName: 'Layers', category: 'tool' },
-  { name: 'Firebase', iconName: 'FileSpreadsheet', category: 'cloud' },
-  { name: 'Redis', iconName: 'Flame', category: 'backend' },
-  { name: 'GitHub', iconName: 'Github', category: 'tool' },
-  { name: 'Tailwind', iconName: 'Palette', category: 'frontend' },
-  { name: 'OpenAI', iconName: 'Sparkles', category: 'ai' },
-  { name: 'Gemini', iconName: 'Cpu', category: 'ai' }
-];
-
-export const githubStats = {
-  contributionsCount: 1482,
-  streakDays: 45,
-  topLanguages: [
-    { name: 'Python', percentage: 48, color: '#3572A5' },
-    { name: 'TypeScript', percentage: 32, color: '#3178C6' },
-    { name: 'React / TSX', percentage: 15, color: '#61DAFB' },
-    { name: 'Bash / Docker', percentage: 5, color: '#89e051' }
-  ],
-  pullRequestsCount: 54,
-  issuesSolvedCount: 38,
-  starredRepos: 29
-};
-
-export const testimonials: Testimonial[] = [
+export const nowAreas: NowArea[] = [
   {
-    id: 'test-1',
-    name: 'Dr. Ananya Sen',
-    role: 'Head of Computer Science Engineering',
-    company: 'Medi-Caps University',
-    feedback: 'Harsh is an exceptional leader and student builder. He has transformed the cloud-learning culture on our campus. His deep technical mastery of AWS and Generative AI, paired with his dedication to mentoring his peers, makes him an invaluable asset to any engineering organization.',
-    avatarUrl: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=150&h=150&q=80',
-    relation: 'Mentor'
+    title: 'AI Engineering',
+    category: 'AI Engineering',
+    description:
+      'Exploring practical applications of LLMs, intelligent workflows, and reliable system integration patterns with structured validation.',
   },
   {
-    id: 'test-2',
-    name: 'Zayd Al-Mansoori',
-    role: 'Senior AI Researcher & Team Lead',
-    company: 'Ethara AI',
-    feedback: 'During his internship, Harsh contributed at the level of a full-time engineer. He grasped the nuances of LLM post-training alignment quickly and delivered a PyTorch-based RLHF dataset pipeline that we integrated into our active development branches. His work on Arabic tokenizer optimizations was top-tier.',
-    avatarUrl: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&h=150&q=80',
-    relation: 'Employer'
+    title: 'Product Thinking',
+    category: 'Product Thinking',
+    description:
+      'Developing a stronger understanding of how real-world problems translate into useful products, with Clarifuse as an ongoing exploratory journey.',
   },
   {
-    id: 'test-3',
-    name: 'Michael Vance',
-    role: 'AWS Developer Advocate & Campus Director',
-    company: 'Amazon Web Services (AWS)',
-    feedback: "Harsh's leadership of the AWS Student Builder program has been exemplary. He goes far beyond basic event organizing—he builds real student portals, codes actual cloud templates, and demonstrates high ownership. His ability to explain complex distributed systems is highly impressive.",
-    avatarUrl: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=150&h=150&q=80',
-    relation: 'Mentor'
-  }
+    title: 'Leadership & Institutional Initiatives',
+    category: 'Leadership & Initiatives',
+    description:
+      'Working on student placement preparation, university coordination, and fostering collaborative technical initiatives across campus cohorts.',
+  },
+  {
+    title: 'Engineering Fundamentals',
+    category: 'Engineering Fundamentals',
+    description:
+      'Strengthening core software engineering fundamentals, data structures, algorithms, and practical backend system design.',
+  },
 ];

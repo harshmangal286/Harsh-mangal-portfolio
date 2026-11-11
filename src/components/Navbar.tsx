@@ -4,8 +4,9 @@
  */
 
 import { useState, useEffect } from 'react';
-import { Menu, X, Sun, Moon, Sparkles } from 'lucide-react';
+import { Menu, X, Sun, Moon, ArrowUpRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
+import { navSections, personalInfo } from '../data';
 
 interface NavbarProps {
   darkMode: boolean;
@@ -15,36 +16,20 @@ interface NavbarProps {
 export default function Navbar({ darkMode, setDarkMode }: NavbarProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [activeSection, setActiveSection] = useState('home');
+  const [activeSection, setActiveSection] = useState('intro');
   const [scrollProgress, setScrollProgress] = useState(0);
-
-  const navItems = [
-    { id: 'hero', label: 'Home' },
-    { id: 'about', label: 'About' },
-    { id: 'skills', label: 'Skills' },
-    { id: 'experience', label: 'Experience' },
-    { id: 'projects', label: 'Projects' },
-    { id: 'certifications', label: 'Credentials' },
-    { id: 'achievements', label: 'Impact' },
-    { id: 'github', label: 'Stats' },
-    { id: 'testimonials', label: 'Testimonials' },
-    { id: 'contact', label: 'Contact' },
-  ];
 
   useEffect(() => {
     const handleScroll = () => {
-      // Calculate scroll progress
       const totalScroll = document.documentElement.scrollHeight - window.innerHeight;
       if (totalScroll > 0) {
         setScrollProgress((window.scrollY / totalScroll) * 100);
       }
 
-      // Check if scrolled down for background styling
       setScrolled(window.scrollY > 20);
 
-      // Determine active section
-      const scrollPosition = window.scrollY + 200;
-      for (const item of navItems) {
+      const scrollPosition = window.scrollY + 180;
+      for (const item of navSections) {
         const el = document.getElementById(item.id);
         if (el) {
           const top = el.offsetTop;
@@ -64,7 +49,7 @@ export default function Navbar({ darkMode, setDarkMode }: NavbarProps) {
     setIsOpen(false);
     const element = document.getElementById(id);
     if (element) {
-      const offset = 80;
+      const offset = 72;
       const bodyRect = document.body.getBoundingClientRect().top;
       const elementRect = element.getBoundingClientRect().top;
       const elementPosition = elementRect - bodyRect;
@@ -82,140 +67,163 @@ export default function Navbar({ darkMode, setDarkMode }: NavbarProps) {
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled
           ? darkMode
-            ? 'bg-dark-bg/80 backdrop-blur-md border-b border-white/10 py-3 shadow-lg shadow-black/10'
-            : 'bg-white/80 backdrop-blur-md border-b border-black/5 py-3 shadow-md'
-          : 'bg-transparent py-5'
+            ? 'bg-[#120b12]/90 backdrop-blur-md border-b border-white/10 py-3 shadow-xl shadow-black/20'
+            : 'bg-white/90 backdrop-blur-md border-b border-black/5 py-3 shadow-sm'
+          : 'bg-transparent py-4 sm:py-5'
       }`}
     >
-      {/* Scroll Progress Bar */}
-      <div className="absolute top-0 left-0 right-0 h-1 bg-gray-800/10 dark:bg-white/5">
+      {/* Scroll Progress Indicator */}
+      <div className="absolute top-0 left-0 right-0 h-0.5 bg-black/5 dark:bg-white/5">
         <div
-          className="h-full bg-aws-orange transition-all duration-100 ease-out"
+          className="h-full bg-gradient-to-r from-primary to-secondary transition-all duration-100 ease-out"
           style={{ width: `${scrollProgress}%` }}
         />
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
-          {/* Logo */}
-          <div
-            onClick={() => scrollToSection('hero')}
-            className="flex items-center space-x-2 cursor-pointer group"
+          {/* Logo / Masthead */}
+          <button
+            onClick={() => scrollToSection('intro')}
+            className="flex items-center space-x-3 text-left cursor-pointer group"
           >
-            <div className="w-10 h-10 rounded-lg bg-aws-orange flex items-center justify-center font-display font-bold text-white shadow-md shadow-aws-orange/20 group-hover:rotate-6 transition-transform">
+            <div className="w-8 h-8 rounded border border-secondary/30 bg-surface flex items-center justify-center font-display font-bold text-secondary text-sm group-hover:border-secondary transition-colors">
               HM
             </div>
-            <div className="hidden sm:block text-left">
-              <span className={`font-display font-bold tracking-tight text-lg block ${darkMode ? 'text-white' : 'text-slate-900'}`}>
-                Harsh Mangal
-              </span>
-              <span className="text-[10px] text-aws-orange font-mono font-bold uppercase tracking-wider block">
-                AI &amp; Cloud Leader
-              </span>
-            </div>
-          </div>
-
-          {/* Desktop Nav */}
-          <nav className="hidden lg:flex items-center space-x-1">
-            {navItems.map((item) => (
-              <button
-                key={item.id}
-                onClick={() => scrollToSection(item.id)}
-                className={`px-3 py-2 rounded-md text-xs font-medium transition-all duration-200 uppercase tracking-wider font-sans ${
-                  activeSection === item.id
-                    ? 'text-aws-orange dark:text-aws-orange font-semibold bg-aws-orange/5'
-                    : darkMode
-                    ? 'text-gray-400 hover:text-white hover:bg-white/5'
-                    : 'text-gray-600 hover:text-slate-900 hover:bg-black/5'
+            <div>
+              <span
+                className={`font-display font-semibold tracking-tight text-base sm:text-lg block leading-tight ${
+                  darkMode ? 'text-text' : 'text-slate-900'
                 }`}
               >
-                {item.label}
-              </button>
-            ))}
+                Harsh Mangal
+              </span>
+              <span className="text-[10px] text-muted font-mono tracking-wider block">
+                Engineering &bull; Product &bull; Leadership
+              </span>
+            </div>
+          </button>
+
+          {/* Desktop Nav Items */}
+          <nav className="hidden lg:flex items-center space-x-1">
+            {navSections.map((item) => {
+              const isActive = activeSection === item.id;
+              return (
+                <button
+                  key={item.id}
+                  onClick={() => scrollToSection(item.id)}
+                  className={`px-3 py-1.5 rounded-full text-xs font-mono tracking-wide transition-all duration-200 cursor-pointer ${
+                    isActive
+                      ? darkMode
+                        ? 'text-secondary bg-surface border border-secondary/30 font-medium'
+                        : 'text-slate-900 bg-black/5 font-semibold'
+                      : darkMode
+                      ? 'text-muted hover:text-text hover:bg-white/5'
+                      : 'text-slate-600 hover:text-slate-900 hover:bg-black/5'
+                  }`}
+                >
+                  {item.label}
+                </button>
+              );
+            })}
           </nav>
 
-          {/* Action Area */}
+          {/* Right Action Area */}
           <div className="flex items-center space-x-3">
+            <a
+              href={personalInfo.linkedinUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`hidden sm:inline-flex items-center space-x-1 text-xs font-mono px-3 py-1.5 rounded border transition-colors ${
+                darkMode
+                  ? 'border-white/10 text-muted hover:text-secondary hover:border-secondary/40'
+                  : 'border-slate-300 text-slate-700 hover:text-slate-950 hover:border-slate-500'
+              }`}
+            >
+              <span>LinkedIn</span>
+              <ArrowUpRight size={12} />
+            </a>
+
             {/* Dark Mode Toggle */}
             <button
               onClick={() => setDarkMode(!darkMode)}
-              className={`p-2.5 rounded-lg border transition-all duration-300 ${
+              aria-label="Toggle visual theme"
+              className={`p-2 rounded border transition-all duration-200 cursor-pointer ${
                 darkMode
-                  ? 'border-white/10 bg-white/5 text-yellow-400 hover:bg-white/10'
-                  : 'border-black/10 bg-black/5 text-slate-700 hover:bg-black/10'
+                  ? 'border-white/10 bg-surface text-secondary hover:border-secondary/40'
+                  : 'border-slate-200 bg-slate-100 text-slate-700 hover:bg-slate-200'
               }`}
-              title={darkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
             >
-              {darkMode ? <Sun size={18} /> : <Moon size={18} />}
+              {darkMode ? <Sun size={14} /> : <Moon size={14} />}
             </button>
 
-            {/* Resume Button */}
-            <button
-              onClick={() => scrollToSection('contact')}
-              className="hidden sm:flex items-center space-x-1.5 px-4 py-2 rounded-lg bg-gradient-to-r from-aws-orange to-amber-500 hover:from-aws-orange hover:to-amber-600 text-white font-medium text-sm transition-all duration-300 shadow-md shadow-aws-orange/20 hover:shadow-lg hover:shadow-aws-orange/30 transform hover:-translate-y-0.5"
-            >
-              <Sparkles size={14} className="animate-pulse" />
-              <span>Hire Me</span>
-            </button>
-
-            {/* Mobile Hamburger menu */}
+            {/* Mobile Menu Button */}
             <button
               onClick={() => setIsOpen(!isOpen)}
-              className={`lg:hidden p-2.5 rounded-lg border transition-all duration-200 ${
+              aria-label="Toggle navigation menu"
+              className={`lg:hidden p-2 rounded border transition-all ${
                 darkMode
-                  ? 'border-white/10 bg-white/5 text-gray-300 hover:bg-white/10'
-                  : 'border-black/10 bg-black/5 text-slate-700 hover:bg-black/10'
+                  ? 'border-white/10 bg-surface text-text'
+                  : 'border-slate-200 bg-white text-slate-800'
               }`}
             >
-              {isOpen ? <X size={20} /> : <Menu size={20} />}
+              {isOpen ? <X size={16} /> : <Menu size={16} />}
             </button>
           </div>
         </div>
       </div>
 
-      {/* Mobile Nav Overlay */}
+      {/* Mobile Drawer Menu */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.2 }}
-            className={`lg:hidden absolute top-full left-0 right-0 border-b shadow-2xl ${
-              darkMode
-                ? 'bg-dark-bg/95 backdrop-blur-lg border-white/5'
-                : 'bg-white/95 backdrop-blur-lg border-black/5'
+            className={`lg:hidden border-b overflow-hidden ${
+              darkMode ? 'bg-[#120b12] border-white/10' : 'bg-white border-slate-200'
             }`}
           >
-            <div className="px-4 pt-3 pb-6 space-y-1.5">
-              {navItems.map((item) => (
+            <div className="px-4 py-4 space-y-1.5">
+              {navSections.map((item) => (
                 <button
                   key={item.id}
                   onClick={() => scrollToSection(item.id)}
-                  className={`w-full text-left px-4 py-3 rounded-lg text-sm font-medium transition-all ${
+                  className={`w-full text-left px-3 py-2 rounded text-xs font-mono flex items-center justify-between ${
                     activeSection === item.id
-                      ? 'text-white bg-aws-orange font-bold'
+                      ? darkMode
+                        ? 'bg-surface text-secondary border border-secondary/30'
+                        : 'bg-black/5 text-slate-900 font-semibold'
                       : darkMode
-                      ? 'text-gray-300 hover:text-white hover:bg-white/5'
-                      : 'text-gray-600 hover:text-slate-900 hover:bg-black/5'
+                      ? 'text-muted hover:text-text'
+                      : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
-                  {item.label}
+                  <span>{item.label}</span>
                 </button>
               ))}
-              <div className="pt-4 border-t border-gray-800/10 dark:border-white/5 px-4 flex justify-between items-center">
-                <span className={`text-xs font-mono font-bold uppercase tracking-wider ${darkMode ? 'text-gray-500' : 'text-gray-400'}`}>
-                  Theme Settings
-                </span>
-                <button
-                  onClick={() => setDarkMode(!darkMode)}
-                  className={`flex items-center space-x-2 px-3 py-1.5 rounded-lg border text-xs font-medium ${
-                    darkMode ? 'border-white/10 text-yellow-400 bg-white/5' : 'border-black/10 text-slate-700 bg-black/5'
-                  }`}
+
+              <div className="pt-3 border-t border-white/10 flex items-center justify-between text-xs font-mono text-muted">
+                <a
+                  href={personalInfo.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-secondary"
                 >
-                  {darkMode ? <Sun size={14} /> : <Moon size={14} />}
-                  <span>{darkMode ? 'Light' : 'Dark'} Mode</span>
-                </button>
+                  GitHub &rarr;
+                </a>
+                <a
+                  href={personalInfo.linkedinUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-secondary"
+                >
+                  LinkedIn &rarr;
+                </a>
+                <a href={`mailto:${personalInfo.email}`} className="hover:text-secondary">
+                  Email &rarr;
+                </a>
               </div>
             </div>
           </motion.div>

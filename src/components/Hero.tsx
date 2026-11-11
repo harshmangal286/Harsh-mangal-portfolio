@@ -3,283 +3,264 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useState, useEffect } from 'react';
-import { Github, Linkedin, Mail, FileText, ArrowRight, Cloud, Brain, Server } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Cpu, Compass, Users } from 'lucide-react';
 import { motion } from 'motion/react';
-import { personalInfo } from '../data';
+import { personalInfo, coreDimensions } from '../data';
 
 interface HeroProps {
   darkMode: boolean;
 }
 
 export default function Hero({ darkMode }: HeroProps) {
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [currentText, setCurrentText] = useState('');
-  const [isDeleting, setIsDeleting] = useState(false);
-  const [typingSpeed, setTypingSpeed] = useState(100);
-
-  useEffect(() => {
-    const titles = personalInfo.titles;
-    let timer: any;
-    const currentFullText = titles[currentIndex];
-
-    if (isDeleting) {
-      timer = setTimeout(() => {
-        setCurrentText((prev) => prev.slice(0, -1));
-        setTypingSpeed(40);
-      }, typingSpeed);
-    } else {
-      timer = setTimeout(() => {
-        setCurrentText(currentFullText.slice(0, currentText.length + 1));
-        setTypingSpeed(100);
-      }, typingSpeed);
+  const scrollTo = (id: string) => {
+    const el = document.getElementById(id);
+    if (el) {
+      const offset = 72;
+      const top = el.getBoundingClientRect().top + window.scrollY - offset;
+      window.scrollTo({ top, behavior: 'smooth' });
     }
+  };
 
-    if (!isDeleting && currentText === currentFullText) {
-      timer = setTimeout(() => setIsDeleting(true), 2000); // Hold typing
-    } else if (isDeleting && currentText === '') {
-      setIsDeleting(false);
-      setCurrentIndex((prev) => (prev + 1) % titles.length);
-      setTypingSpeed(150);
-    }
-
-    return () => clearTimeout(timer);
-  }, [currentText, isDeleting, currentIndex]);
-
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      const offset = 80;
-      const bodyRect = document.body.getBoundingClientRect().top;
-      const elementRect = element.getBoundingClientRect().top;
-      const elementPosition = elementRect - bodyRect;
-      const offsetPosition = elementPosition - offset;
-
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: 'smooth',
-      });
-    }
+  const dimensionIcons: Record<string, any> = {
+    'ai-engineering': Cpu,
+    'product-thinking': Compass,
+    'leadership-execution': Users,
   };
 
   return (
     <section
-      id="hero"
-      className={`relative min-h-screen flex items-center justify-center overflow-hidden pt-28 pb-16 transition-colors duration-300 ${
-        darkMode ? 'bg-dark-bg text-white' : 'bg-slate-50 text-slate-900'
+      id="intro"
+      className={`relative pt-32 pb-20 transition-colors duration-300 ${
+        darkMode ? 'text-text' : 'text-slate-900'
       }`}
     >
-      {/* Dynamic Animated Gradient Blobs in Background */}
-      <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
-        <div
-          className="absolute top-1/4 left-1/4 w-[350px] sm:w-[450px] h-[350px] sm:h-[450px] rounded-full mix-blend-multiply filter blur-[80px] sm:blur-[120px] opacity-20 dark:opacity-25 animate-glow bg-aws-orange"
-          style={{ animationDelay: '0s' }}
-        />
-        <div
-          className="absolute bottom-1/3 right-1/4 w-[300px] sm:w-[400px] h-[300px] sm:h-[400px] rounded-full mix-blend-multiply filter blur-[80px] sm:blur-[120px] opacity-15 dark:opacity-20 animate-glow bg-sky-400"
-          style={{ animationDelay: '3s' }}
-        />
-        <div
-          className="absolute top-1/2 left-2/3 w-[250px] h-[250px] rounded-full mix-blend-multiply filter blur-[80px] opacity-10 dark:opacity-15 animate-glow bg-purple-500"
-          style={{ animationDelay: '6s' }}
-        />
-      </div>
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          
-          {/* Main Info Columns (Left - Text, Right - Avatar) */}
-          <div className="lg:col-span-7 space-y-6 text-left order-2 lg:order-1">
-            <motion.div
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-              className="inline-flex items-center space-x-2 px-3 py-1.5 rounded-full border border-aws-orange/20 bg-aws-orange/5 text-aws-orange text-xs font-mono font-semibold uppercase tracking-wider"
-            >
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-aws-orange opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-aws-orange"></span>
-              </span>
-              <span>Available for high-impact roles</span>
-            </motion.div>
+        {/* Academic Status Strip */}
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4 }}
+          className="flex flex-wrap items-center justify-between gap-3 pb-6 mb-10 border-b border-white/10 dark:border-white/10"
+        >
+          <div className="flex items-center space-x-2 text-xs font-mono text-muted">
+            <span className="w-2 h-2 rounded-full bg-secondary" />
+            <span className="uppercase tracking-wider">
+              {personalInfo.university} &bull; {personalInfo.degree}
+            </span>
+          </div>
 
-            <div className="space-y-3">
-              <motion.h4
-                initial={{ opacity: 0, y: 15 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.1 }}
-                className="text-sm sm:text-base font-mono font-bold text-sky-400 dark:text-sky-400 uppercase tracking-widest"
-              >
-                Hi, my name is
-              </motion.h4>
-              
+          <div className="text-xs font-mono text-muted flex items-center space-x-3">
+            <span>{personalInfo.academicDuration} ({personalInfo.currentSemester})</span>
+            <span className="hidden sm:inline">&bull;</span>
+            <span className="hidden sm:inline">{personalInfo.currentLeadership}</span>
+          </div>
+        </motion.div>
+
+        {/* Central Identity & Intro Narrative */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start mb-16">
+          <div className="lg:col-span-8 space-y-6">
+            <div>
               <motion.h1
-                initial={{ opacity: 0, y: 15 }}
+                initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.15 }}
-                className={`text-4xl sm:text-5xl md:text-6xl font-display font-extrabold tracking-tight ${
-                  darkMode ? 'text-white' : 'text-slate-900'
-                }`}
+                transition={{ duration: 0.5, delay: 0.05 }}
+                className="font-display font-medium text-4xl sm:text-6xl text-text tracking-tight mb-2"
               >
                 {personalInfo.name}
               </motion.h1>
 
-              {/* Dynamic Sub-heading Typewriter */}
-              <motion.div
-                initial={{ opacity: 0, y: 15 }}
+              <motion.p
+                initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.2 }}
-                className="h-10 sm:h-12 flex items-center"
+                transition={{ duration: 0.5, delay: 0.1 }}
+                className="text-base sm:text-xl font-mono text-secondary tracking-tight"
               >
-                <h3 className="text-xl sm:text-2xl md:text-3xl font-sans font-semibold text-gray-500 dark:text-gray-400">
-                  I am a{' '}
-                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FF9900] to-[#38BDF8] font-extrabold border-r-2 border-[#38BDF8] pr-1.5 animate-pulse">
-                    {currentText}
-                  </span>
-                </h3>
-              </motion.div>
+                {personalInfo.tagline}
+              </motion.p>
             </div>
 
             <motion.p
-              initial={{ opacity: 0, y: 15 }}
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.25 }}
-              className={`max-w-xl text-sm sm:text-base md:text-lg leading-relaxed ${
-                darkMode ? 'text-gray-400' : 'text-gray-600'
+              transition={{ duration: 0.5, delay: 0.15 }}
+              className={`text-base sm:text-lg font-sans leading-relaxed max-w-3xl ${
+                darkMode ? 'text-text/85' : 'text-slate-700'
               }`}
             >
-              {personalInfo.bio}
+              {personalInfo.introSummary}
             </motion.p>
 
-            {/* Core Badges / Highlights */}
+            {/* Quick Action Navigation */}
             <motion.div
-              initial={{ opacity: 0, y: 15 }}
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.3 }}
-              className="flex flex-wrap gap-3 pt-2"
-            >
-              <div className={`flex items-center space-x-1.5 px-3 py-1 rounded-lg text-xs font-medium border ${
-                darkMode ? 'border-white/5 bg-white/5 text-gray-300' : 'border-black/5 bg-black/5 text-slate-700'
-              }`}>
-                <Brain size={14} className="text-aws-orange" />
-                <span>Generative AI / LLMs</span>
-              </div>
-              <div className={`flex items-center space-x-1.5 px-3 py-1 rounded-lg text-xs font-medium border ${
-                darkMode ? 'border-white/5 bg-white/5 text-gray-300' : 'border-black/5 bg-black/5 text-slate-700'
-              }`}>
-                <Cloud size={14} className="text-sky-400" />
-                <span>AWS Cloud Solutions</span>
-              </div>
-              <div className={`flex items-center space-x-1.5 px-3 py-1 rounded-lg text-xs font-medium border ${
-                darkMode ? 'border-white/5 bg-white/5 text-gray-300' : 'border-black/5 bg-black/5 text-slate-700'
-              }`}>
-                <Server size={14} className="text-emerald-400" />
-                <span>Full-Stack Systems</span>
-              </div>
-            </motion.div>
-
-            {/* Buttons Row */}
-            <motion.div
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.35 }}
-              className="flex flex-wrap gap-3.5 pt-4"
+              transition={{ duration: 0.5, delay: 0.2 }}
+              className="pt-2 flex flex-wrap gap-3 text-xs font-mono"
             >
               <button
-                onClick={() => scrollToSection('contact')}
-                className="flex items-center space-x-2 px-6 py-3 rounded-lg bg-gradient-to-r from-aws-orange to-amber-500 hover:from-aws-orange hover:to-amber-600 text-white font-semibold text-sm transition-all duration-300 shadow-md shadow-aws-orange/25 hover:shadow-lg hover:shadow-aws-orange/40 hover:-translate-y-0.5 cursor-pointer"
+                onClick={() => scrollTo('journey')}
+                className="px-4 py-2.5 rounded bg-secondary text-surface font-semibold hover:bg-secondary/90 transition-colors flex items-center space-x-2 cursor-pointer"
               >
-                <span>Get In Touch</span>
-                <ArrowRight size={16} />
+                <span>View Journey &amp; Principles</span>
+                <ArrowRight size={13} />
+              </button>
+
+              <button
+                onClick={() => scrollTo('clarifuse')}
+                className={`px-4 py-2.5 rounded border transition-colors flex items-center space-x-2 cursor-pointer ${
+                  darkMode
+                    ? 'border-white/15 bg-surface/70 text-text hover:border-secondary/40'
+                    : 'border-slate-300 bg-white text-slate-800 hover:border-slate-400'
+                }`}
+              >
+                <span>Clarifuse Case Study</span>
+              </button>
+
+              <button
+                onClick={() => scrollTo('projects')}
+                className={`px-4 py-2.5 rounded border transition-colors flex items-center space-x-2 cursor-pointer ${
+                  darkMode
+                    ? 'border-white/10 text-muted hover:text-text hover:border-white/25'
+                    : 'border-slate-200 text-slate-600 hover:text-slate-900'
+                }`}
+              >
+                <span>What I&apos;ve Built</span>
               </button>
 
               <a
-                href={personalInfo.resumeUrl}
-                className={`flex items-center space-x-2 px-6 py-3 rounded-lg font-semibold text-sm transition-all duration-300 border hover:-translate-y-0.5 ${
+                href={personalInfo.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`px-3.5 py-2.5 rounded border transition-colors flex items-center space-x-1 ${
                   darkMode
-                    ? 'border-white/10 bg-white/5 text-white hover:bg-white/10'
-                    : 'border-black/10 bg-white text-slate-900 hover:bg-black/5 shadow-sm'
+                    ? 'border-white/10 text-muted hover:text-text'
+                    : 'border-slate-200 text-slate-600 hover:text-slate-900'
                 }`}
               >
-                <FileText size={16} className="text-aws-orange" />
-                <span>Download Resume</span>
+                <span>GitHub</span>
+                <ArrowUpRight size={12} />
               </a>
 
-              {/* Social Icon Row */}
-              <div className="flex items-center space-x-2 ml-1 sm:ml-2">
-                <a
-                  href={personalInfo.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`p-3 rounded-lg border transition-all duration-300 hover:-translate-y-0.5 ${
-                    darkMode
-                      ? 'border-white/10 bg-white/5 text-gray-400 hover:text-white hover:bg-white/10'
-                      : 'border-black/10 bg-white text-slate-600 hover:text-slate-900 hover:bg-black/5 shadow-sm'
-                  }`}
-                  title="GitHub Profile"
-                >
-                  <Github size={18} />
-                </a>
-                <a
-                  href={personalInfo.linkedinUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`p-3 rounded-lg border transition-all duration-300 hover:-translate-y-0.5 ${
-                    darkMode
-                      ? 'border-white/10 bg-white/5 text-gray-400 hover:text-white hover:bg-white/10'
-                      : 'border-black/10 bg-white text-slate-600 hover:text-blue-600 hover:bg-black/5 shadow-sm'
-                  }`}
-                  title="LinkedIn Profile"
-                >
-                  <Linkedin size={18} />
-                </a>
-              </div>
+              <a
+                href={personalInfo.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`px-3.5 py-2.5 rounded border transition-colors flex items-center space-x-1 ${
+                  darkMode
+                    ? 'border-white/10 text-muted hover:text-text'
+                    : 'border-slate-200 text-slate-600 hover:text-slate-900'
+                }`}
+              >
+                <span>LinkedIn</span>
+                <ArrowUpRight size={12} />
+              </a>
             </motion.div>
           </div>
 
-          {/* Profile Picture / Interactive Logo Frame (Right) */}
-          <div className="lg:col-span-5 flex justify-center items-center order-1 lg:order-2 z-10">
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.6, type: 'spring' }}
-              className="relative w-72 h-72 sm:w-80 sm:h-80 md:w-[350px] md:h-[350px]"
-            >
-              {/* Outer double layers of decorative ring */}
-              <div className="absolute inset-0 rounded-full border-2 border-dashed border-aws-orange/30 animate-[spin_40s_linear_infinite]" />
-              <div className="absolute inset-4 rounded-full border border-sky-400/20 animate-[spin_25s_linear_infinite_reverse]" />
+          {/* Right Column: Verified Snapshot */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.98 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.5, delay: 0.15 }}
+            className={`lg:col-span-4 p-6 rounded-lg border ${
+              darkMode
+                ? 'bg-surface/70 border-white/10 shadow-lg'
+                : 'bg-slate-50 border-slate-200 shadow-sm'
+            }`}
+          >
+            <div className="space-y-3.5 text-xs font-mono">
+              <div className="flex items-center justify-between pb-3 border-b border-white/10">
+                <span className="uppercase tracking-wider text-muted font-semibold">
+                  Verified Snapshot
+                </span>
+                <span className="text-[10px] px-2 py-0.5 rounded bg-secondary/10 text-secondary font-medium">
+                  {personalInfo.currentSemester}
+                </span>
+              </div>
 
-              {/* Color blobs for the background shadow */}
-              <div className="absolute inset-8 rounded-full bg-gradient-to-tr from-aws-orange to-sky-400 filter blur-2xl opacity-20 dark:opacity-30 animate-pulse" />
+              <div>
+                <span className="text-muted block text-[11px] uppercase">Academic Focus</span>
+                <span className="text-text font-medium">{personalInfo.degree}</span>
+              </div>
 
-              {/* Glass Frame */}
-              <div className="absolute inset-6 rounded-2xl overflow-hidden border border-white/10 shadow-2xl p-2.5 bg-dark-card/30 backdrop-blur-md">
-                <div className="relative w-full h-full rounded-xl overflow-hidden bg-gradient-to-b from-aws-slate to-dark-bg">
-                  <img
-                    src={personalInfo.profileImage}
-                    alt={personalInfo.name}
-                    referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
-                  />
-                  {/* Subtle vector grid lines or overlay in CSS to look techy */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-dark-bg/80 via-transparent to-transparent pointer-events-none" />
+              <div>
+                <span className="text-muted block text-[11px] uppercase">Institution</span>
+                <span className="text-text font-medium">{personalInfo.university}</span>
+              </div>
 
-                  {/* Corner Accent Decorators to give visual polish */}
-                  <div className="absolute top-3 left-3 w-3 h-3 border-t-2 border-l-2 border-aws-orange" />
-                  <div className="absolute top-3 right-3 w-3 h-3 border-t-2 border-r-2 border-aws-orange" />
-                  <div className="absolute bottom-3 left-3 w-3 h-3 border-b-2 border-l-2 border-aws-orange" />
-                  <div className="absolute bottom-3 right-3 w-3 h-3 border-b-2 border-r-2 border-aws-orange" />
+              <div>
+                <span className="text-muted block text-[11px] uppercase">Applied Internship</span>
+                <span className="text-text font-medium">{personalInfo.internship}</span>
+                <span className="text-muted block text-[11px]">({personalInfo.internshipDuration})</span>
+              </div>
 
-                  {/* Tiny floating info tag */}
-                  <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 px-3 py-1 rounded-full bg-aws-slate/95 border border-aws-orange/30 backdrop-blur-md text-white text-[10px] font-mono tracking-widest uppercase text-center whitespace-nowrap">
-                    AWS Leader &bull; AI dev
+              <div>
+                <span className="text-muted block text-[11px] uppercase">Current Leadership</span>
+                <span className="text-text font-medium">{personalInfo.currentLeadership}</span>
+              </div>
+
+              <div>
+                <span className="text-muted block text-[11px] uppercase">AWS Recognition</span>
+                <span className="text-text font-medium">{personalInfo.awsRecognition}</span>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+
+        {/* Section: Three Core Dimensions */}
+        <div className="pt-8 border-t border-white/10">
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-xs font-mono uppercase tracking-widest text-muted">
+              Three Dimensions of My Journey
+            </h2>
+            <span className="text-xs font-mono text-secondary">
+              AI Engineering &bull; Product Thinking &bull; Leadership &amp; Execution
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {coreDimensions.map((dim) => {
+              const Icon = dimensionIcons[dim.id] || Cpu;
+              return (
+                <div
+                  key={dim.id}
+                  className={`p-6 rounded-lg border flex flex-col justify-between transition-colors ${
+                    darkMode
+                      ? 'bg-surface/50 border-white/10 hover:border-secondary/30'
+                      : 'bg-white border-slate-200 hover:border-slate-300 shadow-sm'
+                  }`}
+                >
+                  <div>
+                    <div className="flex items-center justify-between mb-3">
+                      <h3 className="font-display font-semibold text-xl text-text">
+                        {dim.title}
+                      </h3>
+                      <div className="p-2 rounded bg-secondary/10 text-secondary">
+                        <Icon size={16} />
+                      </div>
+                    </div>
+
+                    <p className="text-xs font-sans text-muted leading-relaxed mb-4">
+                      {dim.summary}
+                    </p>
+                  </div>
+
+                  {/* Bullet Focus Areas */}
+                  <div className="pt-3 border-t border-white/10 space-y-1.5">
+                    {dim.focusAreas.map((area, idx) => (
+                      <div key={idx} className="text-[11px] font-mono text-muted flex items-start space-x-1.5">
+                        <span className="text-secondary">&bull;</span>
+                        <span>{area}</span>
+                      </div>
+                    ))}
                   </div>
                 </div>
-              </div>
-            </motion.div>
+              );
+            })}
           </div>
-
         </div>
+
       </div>
     </section>
   );

@@ -5,20 +5,14 @@
 
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Cpu, Cloud, Sparkles } from 'lucide-react';
 
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-import About from './components/About';
-import Skills from './components/Skills';
-import Experience from './components/Experience';
+import Journey from './components/Journey';
+import Experiences from './components/Experiences';
 import Projects from './components/Projects';
-import Certifications from './components/Certifications';
-import Achievements from './components/Achievements';
-import TechStack from './components/TechStack';
-import GitHubStats from './components/GitHubStats';
-import Testimonials from './components/Testimonials';
-import Contact from './components/Contact';
+import ClarifuseCaseStudy from './components/ClarifuseCaseStudy';
+import NowContact from './components/NowContact';
 import Footer from './components/Footer';
 
 export default function App() {
@@ -27,7 +21,7 @@ export default function App() {
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
   const [loadPercent, setLoadPercent] = useState(0);
 
-  // Apply dark class to body element for absolute styling syncing
+  // Synchronize dark theme class on document element
   useEffect(() => {
     const root = window.document.documentElement;
     if (darkMode) {
@@ -37,23 +31,23 @@ export default function App() {
     }
   }, [darkMode]);
 
-  // Simulated professional portfolio loading sequence
+  // Restrained fast loader
   useEffect(() => {
     const interval = setInterval(() => {
       setLoadPercent((prev) => {
         if (prev >= 100) {
           clearInterval(interval);
-          setTimeout(() => setLoading(false), 300);
+          setTimeout(() => setLoading(false), 150);
           return 100;
         }
-        return prev + 5;
+        return prev + 15;
       });
-    }, 60);
+    }, 35);
 
     return () => clearInterval(interval);
   }, []);
 
-  // Tracking cursor coordinates for the premium interactive background glow
+  // Ambient mouse coordinate tracker for soft background illumination
   useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
       setMousePos({ x: e.clientX, y: e.clientY });
@@ -67,83 +61,80 @@ export default function App() {
     <>
       <AnimatePresence mode="wait">
         {loading ? (
-          /* High-end Technical Landing Loader */
           <motion.div
             key="loader"
             initial={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.4 }}
-            className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#0B0F19] text-white"
+            transition={{ duration: 0.25 }}
+            className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#120b12] text-text"
           >
-            <div className="space-y-6 text-center max-w-xs px-4">
-              {/* Rotating Glowing Icon logo */}
-              <div className="relative w-16 h-16 mx-auto mb-4">
-                <div className="absolute inset-0 rounded-full border border-dashed border-aws-orange animate-spin" />
-                <div className="absolute inset-2 rounded-full border border-sky-400 animate-[spin_10s_linear_infinite_reverse]" />
-                <div className="absolute inset-0 flex items-center justify-center text-aws-orange">
-                  <Cpu size={24} className="animate-pulse" />
-                </div>
+            <div className="space-y-4 text-center max-w-xs px-4">
+              <div className="w-10 h-10 mx-auto rounded border border-secondary/30 bg-surface flex items-center justify-center text-secondary font-display font-bold text-lg">
+                HM
               </div>
 
-              <div className="space-y-2">
-                <h2 className="font-display font-black text-xl tracking-widest text-white">
-                  HARSH MANGAL
+              <div className="space-y-1">
+                <h2 className="font-display font-medium text-xl tracking-tight text-text">
+                  Harsh Mangal
                 </h2>
-                <div className="flex items-center justify-center space-x-1.5 text-[10px] font-mono tracking-widest uppercase text-aws-orange">
-                  <Cloud size={10} />
-                  <span>Loading telemetry</span>
+                <div className="text-[10px] font-mono text-muted tracking-widest uppercase">
+                  AI Engineer in Progress &bull; Product Thinker
                 </div>
               </div>
 
-              {/* Loader Slider bar */}
-              <div className="h-1 w-full bg-gray-800 rounded-full overflow-hidden relative">
+              <div className="h-0.5 w-full bg-white/10 rounded-full overflow-hidden relative">
                 <div
-                  className="h-full bg-aws-orange transition-all duration-75 ease-out"
+                  className="h-full bg-gradient-to-r from-primary to-secondary transition-all duration-75 ease-out"
                   style={{ width: `${loadPercent}%` }}
                 />
               </div>
-
-              <span className="text-[10px] font-mono text-gray-500 font-bold block">
-                {loadPercent}% synchronized
-              </span>
             </div>
           </motion.div>
         ) : (
-          /* Complete Loaded Portfolio website application */
           <motion.div
             key="content"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 0.5 }}
+            transition={{ duration: 0.4 }}
             className={`min-h-screen font-sans antialiased overflow-x-hidden ${
-              darkMode ? 'bg-dark-bg text-white' : 'bg-white text-slate-900'
+              darkMode ? 'bg-[#120b12] text-text' : 'bg-white text-slate-900'
             }`}
           >
-            {/* Interactive Glow Backing overlay track (Hidden on touch devices for performance) */}
+            <div className="editorial-grain" />
+
+            {/* Ambient Background Gradient (Hidden on mobile) */}
             <div
-              className="pointer-events-none fixed inset-0 z-30 transition-opacity duration-300 opacity-30 dark:opacity-45 hidden md:block"
+              className="pointer-events-none fixed inset-0 z-0 transition-opacity duration-500 opacity-50 hidden md:block"
               style={{
-                background: `radial-gradient(500px at ${mousePos.x}px ${mousePos.y}px, rgba(255, 153, 0, 0.05), transparent 85%)`,
+                background: `radial-gradient(540px at ${mousePos.x}px ${mousePos.y}px, rgba(194, 65, 74, 0.04), transparent 80%), radial-gradient(circle at 75% 20%, rgba(244, 223, 173, 0.025), transparent 50%)`,
               }}
             />
 
-            {/* Core Page Sections */}
+            {/* Navigation Bar */}
             <Navbar darkMode={darkMode} setDarkMode={setDarkMode} />
 
-            <main className="relative">
+            {/* 6 Reorganized Core Sections */}
+            <main className="relative z-10">
+              {/* Section 1: Introduction */}
               <Hero darkMode={darkMode} />
-              <About darkMode={darkMode} />
-              <Skills darkMode={darkMode} />
-              <Experience darkMode={darkMode} />
+
+              {/* Section 2: My Journey */}
+              <Journey darkMode={darkMode} />
+
+              {/* Section 3: Experience & Leadership */}
+              <Experiences darkMode={darkMode} />
+
+              {/* Section 4: What I've Built */}
               <Projects darkMode={darkMode} />
-              <Certifications darkMode={darkMode} />
-              <Achievements darkMode={darkMode} />
-              <TechStack darkMode={darkMode} />
-              <GitHubStats darkMode={darkMode} />
-              <Testimonials darkMode={darkMode} />
-              <Contact darkMode={darkMode} />
+
+              {/* Section 5: Product Thinking — Clarifuse */}
+              <ClarifuseCaseStudy darkMode={darkMode} />
+
+              {/* Section 6: Now & Contact */}
+              <NowContact darkMode={darkMode} />
             </main>
 
+            {/* Footer */}
             <Footer darkMode={darkMode} />
           </motion.div>
         )}
