@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { ArrowRight, ArrowUpRight, Cpu, Compass, Users } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Cpu, Compass, Users, Mail } from 'lucide-react';
 import { motion } from 'motion/react';
 import { personalInfo, coreDimensions } from '../data';
 
@@ -30,18 +30,16 @@ export default function Hero({ darkMode }: HeroProps) {
   return (
     <section
       id="intro"
-      className={`relative pt-32 pb-20 transition-colors duration-300 ${
-        darkMode ? 'text-text' : 'text-slate-900'
-      }`}
+      className="relative pt-32 pb-20 transition-colors duration-300 text-text"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-
+        
         {/* Academic Status Strip */}
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4 }}
-          className="flex flex-wrap items-center justify-between gap-3 pb-6 mb-10 border-b border-white/10 dark:border-white/10"
+          className="flex flex-wrap items-center justify-between gap-3 pb-6 mb-10 border-b border-stone-200/80 dark:border-white/10"
         >
           <div className="flex items-center space-x-2 text-xs font-mono text-muted">
             <span className="w-2 h-2 rounded-full bg-secondary" />
@@ -74,7 +72,7 @@ export default function Hero({ darkMode }: HeroProps) {
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.1 }}
-                className="text-base sm:text-xl font-mono text-secondary tracking-tight"
+                className="text-base sm:text-xl font-mono text-secondary tracking-tight font-medium"
               >
                 {personalInfo.tagline}
               </motion.p>
@@ -84,9 +82,7 @@ export default function Hero({ darkMode }: HeroProps) {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.15 }}
-              className={`text-base sm:text-lg font-sans leading-relaxed max-w-3xl ${
-                darkMode ? 'text-text/85' : 'text-slate-700'
-              }`}
+              className="text-base sm:text-lg font-sans leading-relaxed max-w-3xl text-text/85"
             >
               {personalInfo.introSummary}
             </motion.p>
@@ -96,11 +92,11 @@ export default function Hero({ darkMode }: HeroProps) {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.2 }}
-              className="pt-2 flex flex-wrap gap-3 text-xs font-mono"
+              className="pt-2 flex flex-wrap gap-2.5 text-xs font-mono"
             >
               <button
                 onClick={() => scrollTo('journey')}
-                className="px-4 py-2.5 rounded bg-secondary text-surface font-semibold hover:bg-secondary/90 transition-colors flex items-center space-x-2 cursor-pointer"
+                className="px-4 py-2.5 rounded bg-secondary text-surface font-semibold hover:opacity-90 transition-opacity flex items-center space-x-2 cursor-pointer shadow-sm"
               >
                 <span>View Journey &amp; Principles</span>
                 <ArrowRight size={13} />
@@ -111,7 +107,7 @@ export default function Hero({ darkMode }: HeroProps) {
                 className={`px-4 py-2.5 rounded border transition-colors flex items-center space-x-2 cursor-pointer ${
                   darkMode
                     ? 'border-white/15 bg-surface/70 text-text hover:border-secondary/40'
-                    : 'border-slate-300 bg-white text-slate-800 hover:border-slate-400'
+                    : 'border-stone-300 bg-white text-stone-900 hover:border-stone-400 shadow-sm'
                 }`}
               >
                 <span>Clarifuse Case Study</span>
@@ -122,23 +118,24 @@ export default function Hero({ darkMode }: HeroProps) {
                 className={`px-4 py-2.5 rounded border transition-colors flex items-center space-x-2 cursor-pointer ${
                   darkMode
                     ? 'border-white/10 text-muted hover:text-text hover:border-white/25'
-                    : 'border-slate-200 text-slate-600 hover:text-slate-900'
+                    : 'border-stone-200 bg-white text-stone-700 hover:text-stone-950 shadow-sm'
                 }`}
               >
                 <span>What I&apos;ve Built</span>
               </button>
 
+              {/* Direct Email Redirection Button */}
               <a
-                href={personalInfo.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`px-3.5 py-2.5 rounded border transition-colors flex items-center space-x-1 ${
+                href={`mailto:${personalInfo.email}?subject=Hello%20Harsh%20-%20Inquiry%20from%20Portfolio`}
+                className={`px-3.5 py-2.5 rounded border transition-colors flex items-center space-x-1.5 ${
                   darkMode
-                    ? 'border-white/10 text-muted hover:text-text'
-                    : 'border-slate-200 text-slate-600 hover:text-slate-900'
+                    ? 'border-secondary/30 bg-secondary/10 text-secondary hover:bg-secondary/20'
+                    : 'border-secondary/40 bg-secondary/10 text-secondary font-medium hover:bg-secondary/20 shadow-sm'
                 }`}
+                title="Send direct email"
               >
-                <span>GitHub</span>
+                <Mail size={13} />
+                <span>Email Me</span>
                 <ArrowUpRight size={12} />
               </a>
 
@@ -149,10 +146,24 @@ export default function Hero({ darkMode }: HeroProps) {
                 className={`px-3.5 py-2.5 rounded border transition-colors flex items-center space-x-1 ${
                   darkMode
                     ? 'border-white/10 text-muted hover:text-text'
-                    : 'border-slate-200 text-slate-600 hover:text-slate-900'
+                    : 'border-stone-200 bg-white text-stone-700 hover:text-stone-950 shadow-sm'
                 }`}
               >
                 <span>LinkedIn</span>
+                <ArrowUpRight size={12} />
+              </a>
+
+              <a
+                href={personalInfo.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`px-3.5 py-2.5 rounded border transition-colors flex items-center space-x-1 ${
+                  darkMode
+                    ? 'border-white/10 text-muted hover:text-text'
+                    : 'border-stone-200 bg-white text-stone-700 hover:text-stone-950 shadow-sm'
+                }`}
+              >
+                <span>GitHub</span>
                 <ArrowUpRight size={12} />
               </a>
             </motion.div>
@@ -166,11 +177,11 @@ export default function Hero({ darkMode }: HeroProps) {
             className={`lg:col-span-4 p-6 rounded-lg border ${
               darkMode
                 ? 'bg-surface/70 border-white/10 shadow-lg'
-                : 'bg-slate-50 border-slate-200 shadow-sm'
+                : 'bg-white border-stone-200 shadow-sm'
             }`}
           >
             <div className="space-y-3.5 text-xs font-mono">
-              <div className="flex items-center justify-between pb-3 border-b border-white/10">
+              <div className="flex items-center justify-between pb-3 border-b border-stone-200/80 dark:border-white/10">
                 <span className="uppercase tracking-wider text-muted font-semibold">
                   Verified Snapshot
                 </span>
@@ -209,12 +220,12 @@ export default function Hero({ darkMode }: HeroProps) {
         </div>
 
         {/* Section: Three Core Dimensions */}
-        <div className="pt-8 border-t border-white/10">
+        <div className="pt-8 border-t border-stone-200/80 dark:border-white/10">
           <div className="mb-6 flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-xs font-mono uppercase tracking-widest text-muted">
+            <h2 className="text-xs font-mono uppercase tracking-widest text-muted font-semibold">
               Three Dimensions of My Journey
             </h2>
-            <span className="text-xs font-mono text-secondary">
+            <span className="text-xs font-mono text-secondary font-medium">
               AI Engineering &bull; Product Thinking &bull; Leadership &amp; Execution
             </span>
           </div>
@@ -228,7 +239,7 @@ export default function Hero({ darkMode }: HeroProps) {
                   className={`p-6 rounded-lg border flex flex-col justify-between transition-colors ${
                     darkMode
                       ? 'bg-surface/50 border-white/10 hover:border-secondary/30'
-                      : 'bg-white border-slate-200 hover:border-slate-300 shadow-sm'
+                      : 'bg-white border-stone-200 hover:border-stone-400 shadow-sm'
                   }`}
                 >
                   <div>
@@ -247,7 +258,7 @@ export default function Hero({ darkMode }: HeroProps) {
                   </div>
 
                   {/* Bullet Focus Areas */}
-                  <div className="pt-3 border-t border-white/10 space-y-1.5">
+                  <div className="pt-3 border-t border-stone-200/80 dark:border-white/10 space-y-1.5">
                     {dim.focusAreas.map((area, idx) => (
                       <div key={idx} className="text-[11px] font-mono text-muted flex items-start space-x-1.5">
                         <span className="text-secondary">&bull;</span>

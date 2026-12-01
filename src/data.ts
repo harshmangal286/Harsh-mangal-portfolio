@@ -43,7 +43,7 @@ export const personalInfo: PersonalInfo = {
   majorEventLeadership: 'MU ANANT 1.0',
   email: 'harshmangal286@gmail.com',
   githubUrl: 'https://github.com/harshmangal286',
-  linkedinUrl: 'https://linkedin.com/in/harshmangal',
+  linkedinUrl: 'https://www.linkedin.com/in/harsh-mangal2806/',
   introSummary:
     "I'm Harsh Mangal, a Computer Science and Engineering student specializing in Artificial Intelligence at Mandsaur University. My interests lie at the intersection of AI engineering, product thinking, and organizational problem-solving. From experimenting with LLM-based systems to building student-focused initiatives and leading campus operations, I enjoy understanding problems, exploring possibilities, and turning ideas into practical outcomes.",
 };
@@ -315,25 +315,6 @@ export const projectItems: ProjectItem[] = [
       'Managing GPU/CPU memory consumption during high-resolution batch processing. Selecting lightweight models for fast turnaround while using heavier BiRefNet weights for fine details.',
     lessonsLearned:
       'Computer vision models require tailored post-processing (alpha matting and erosion) to turn raw masks into usable graphical assets.',
-    githubUrl: 'https://github.com/harshmangal286',
-  },
-  {
-    id: 'bizpilot-ai',
-    title: 'BizPilot AI',
-    tagline: 'AI-assisted financial insights and structured business analysis dashboard',
-    stage: 'Working Prototype',
-    category: 'AI / Financial Insights',
-    technologies: ['Next.js', 'React', 'Gemini API', 'Vercel AI Gateway'],
-    technicalFocus:
-      'Structured LLM prompting, deterministic response validation, and interactive financial metric visualization.',
-    architectureDescription:
-      'Full-stack Next.js web application utilizing the Gemini API through Vercel AI Gateway. Analyzes business descriptions and financial inputs to generate structured breakdown reports, key KPI estimates, and cash flow risk observations.',
-    individualContribution:
-      'Built the Next.js UI, integrated Gemini structured JSON output schemas, and created responsive dashboard metric cards.',
-    challengesAndTradeoffs:
-      'Preventing model hallucination on numerical outputs by constraining LLM responses to strict JSON schemas with client-side recalculation checks.',
-    lessonsLearned:
-      'For analytical use cases, LLMs are best paired with deterministic validation layers rather than relying on the model alone for arithmetic.',
     githubUrl: 'https://github.com/harshmangal286',
   },
   {

@@ -68,7 +68,7 @@ export default function Navbar({ darkMode, setDarkMode }: NavbarProps) {
         scrolled
           ? darkMode
             ? 'bg-[#120b12]/90 backdrop-blur-md border-b border-white/10 py-3 shadow-xl shadow-black/20'
-            : 'bg-white/90 backdrop-blur-md border-b border-black/5 py-3 shadow-sm'
+            : 'bg-[#faf7f2]/95 backdrop-blur-md border-b border-stone-200/90 py-3 shadow-sm'
           : 'bg-transparent py-4 sm:py-5'
       }`}
     >
@@ -116,10 +116,10 @@ export default function Navbar({ darkMode, setDarkMode }: NavbarProps) {
                     isActive
                       ? darkMode
                         ? 'text-secondary bg-surface border border-secondary/30 font-medium'
-                        : 'text-slate-900 bg-black/5 font-semibold'
+                        : 'text-stone-950 bg-stone-200/80 border border-stone-300 font-semibold'
                       : darkMode
                       ? 'text-muted hover:text-text hover:bg-white/5'
-                      : 'text-slate-600 hover:text-slate-900 hover:bg-black/5'
+                      : 'text-stone-600 hover:text-stone-950 hover:bg-stone-100'
                   }`}
                 >
                   {item.label}
@@ -137,7 +137,7 @@ export default function Navbar({ darkMode, setDarkMode }: NavbarProps) {
               className={`hidden sm:inline-flex items-center space-x-1 text-xs font-mono px-3 py-1.5 rounded border transition-colors ${
                 darkMode
                   ? 'border-white/10 text-muted hover:text-secondary hover:border-secondary/40'
-                  : 'border-slate-300 text-slate-700 hover:text-slate-950 hover:border-slate-500'
+                  : 'border-stone-300 bg-white text-stone-700 hover:text-stone-950 hover:border-stone-400 shadow-sm'
               }`}
             >
               <span>LinkedIn</span>
@@ -151,7 +151,7 @@ export default function Navbar({ darkMode, setDarkMode }: NavbarProps) {
               className={`p-2 rounded border transition-all duration-200 cursor-pointer ${
                 darkMode
                   ? 'border-white/10 bg-surface text-secondary hover:border-secondary/40'
-                  : 'border-slate-200 bg-slate-100 text-slate-700 hover:bg-slate-200'
+                  : 'border-stone-300 bg-white text-stone-700 hover:bg-stone-100 shadow-sm'
               }`}
             >
               {darkMode ? <Sun size={14} /> : <Moon size={14} />}
@@ -164,7 +164,7 @@ export default function Navbar({ darkMode, setDarkMode }: NavbarProps) {
               className={`lg:hidden p-2 rounded border transition-all ${
                 darkMode
                   ? 'border-white/10 bg-surface text-text'
-                  : 'border-slate-200 bg-white text-slate-800'
+                  : 'border-stone-300 bg-white text-stone-800'
               }`}
             >
               {isOpen ? <X size={16} /> : <Menu size={16} />}
@@ -182,7 +182,7 @@ export default function Navbar({ darkMode, setDarkMode }: NavbarProps) {
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.2 }}
             className={`lg:hidden border-b overflow-hidden ${
-              darkMode ? 'bg-[#120b12] border-white/10' : 'bg-white border-slate-200'
+              darkMode ? 'bg-[#120b12] border-white/10' : 'bg-[#faf7f2] border-stone-200 shadow-lg'
             }`}
           >
             <div className="px-4 py-4 space-y-1.5">

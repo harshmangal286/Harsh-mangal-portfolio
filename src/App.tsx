@@ -97,7 +97,7 @@ export default function App() {
             animate={{ opacity: 1 }}
             transition={{ duration: 0.4 }}
             className={`min-h-screen font-sans antialiased overflow-x-hidden ${
-              darkMode ? 'bg-[#120b12] text-text' : 'bg-white text-slate-900'
+              'bg-background text-text'
             }`}
           >
             <div className="editorial-grain" />
@@ -106,7 +106,9 @@ export default function App() {
             <div
               className="pointer-events-none fixed inset-0 z-0 transition-opacity duration-500 opacity-50 hidden md:block"
               style={{
-                background: `radial-gradient(540px at ${mousePos.x}px ${mousePos.y}px, rgba(194, 65, 74, 0.04), transparent 80%), radial-gradient(circle at 75% 20%, rgba(244, 223, 173, 0.025), transparent 50%)`,
+                background: darkMode
+                  ? `radial-gradient(540px at ${mousePos.x}px ${mousePos.y}px, rgba(194, 65, 74, 0.04), transparent 80%), radial-gradient(circle at 75% 20%, rgba(244, 223, 173, 0.025), transparent 50%)`
+                  : `radial-gradient(540px at ${mousePos.x}px ${mousePos.y}px, rgba(167, 40, 50, 0.035), transparent 80%), radial-gradient(circle at 75% 20%, rgba(140, 99, 30, 0.03), transparent 50%)`,
               }}
             />
 

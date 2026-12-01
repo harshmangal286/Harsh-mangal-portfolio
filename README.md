@@ -24,7 +24,6 @@ This portfolio is positioned around authentic technical experience, student init
 4. **What I've Built (`#projects`)**: Engineering case studies detailing architecture, individual contributions, conscious trade-offs, and lessons learned across:
    - *Document Summarizer* (FastAPI, React, PyPDF2, pdfplumber, python-docx)
    - *AI Background Remover* (rembg, YOLOv8, BiRefNet, Python)
-   - *BizPilot AI* (Next.js, React, Gemini API, Vercel AI Gateway)
    - *Scalency.ai Contribution* (PostgreSQL, Redis, Celery, Docker, Vinted integration)
    - *WebRTC Video Chat* (React, WebRTC, STUN/TURN)
 5. **Product Thinking — Clarifuse (`#clarifuse`)**: Comprehensive case study exploring the transition from placement observation to a career intelligence exploration with 6–8 classmates.

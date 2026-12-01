@@ -23,19 +23,19 @@ export default function Footer({ darkMode }: FooterProps) {
   return (
     <footer
       className={`py-12 transition-colors duration-300 border-t ${
-        darkMode ? 'bg-[#120b12] text-text border-white/10' : 'bg-slate-50 text-slate-900 border-slate-200'
+        darkMode ? 'bg-[#120b12] text-text border-white/10' : 'bg-[#faf7f2] text-text border-stone-200/90'
       }`}
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-6 pb-6 border-b border-white/10">
+        <div className="flex flex-col md:flex-row items-center justify-between gap-6 pb-6 border-b border-stone-200/80 dark:border-white/10">
           
           {/* Identity & Tagline */}
           <div className="text-center md:text-left space-y-1">
             <div className="flex items-center justify-center md:justify-start space-x-2">
-              <span className="font-display font-semibold text-lg tracking-tight">
+              <span className="font-display font-semibold text-lg tracking-tight text-text">
                 Harsh Mangal
               </span>
-              <span className="text-[10px] text-secondary font-mono uppercase tracking-widest border border-secondary/30 bg-secondary/10 px-2 py-0.5 rounded">
+              <span className="text-[10px] text-secondary font-mono uppercase tracking-widest border border-secondary/30 bg-secondary/10 px-2 py-0.5 rounded font-medium">
                 B.Tech CSE (AI)
               </span>
             </div>
@@ -53,7 +53,7 @@ export default function Footer({ darkMode }: FooterProps) {
               className={`p-2 rounded border text-xs font-mono transition-colors flex items-center space-x-1.5 ${
                 darkMode
                   ? 'border-white/10 bg-surface text-muted hover:text-text hover:border-secondary/40'
-                  : 'border-slate-300 bg-white text-slate-700 hover:text-slate-950'
+                  : 'border-stone-300 bg-white text-stone-700 hover:text-stone-950 hover:border-stone-400 shadow-sm'
               }`}
               title="GitHub"
             >
@@ -68,7 +68,7 @@ export default function Footer({ darkMode }: FooterProps) {
               className={`p-2 rounded border text-xs font-mono transition-colors flex items-center space-x-1.5 ${
                 darkMode
                   ? 'border-white/10 bg-surface text-muted hover:text-secondary hover:border-secondary/40'
-                  : 'border-slate-300 bg-white text-slate-700 hover:text-slate-950'
+                  : 'border-stone-300 bg-white text-stone-700 hover:text-stone-950 hover:border-stone-400 shadow-sm'
               }`}
               title="LinkedIn"
             >
@@ -77,13 +77,13 @@ export default function Footer({ darkMode }: FooterProps) {
             </a>
 
             <a
-              href={`mailto:${personalInfo.email}`}
+              href={`mailto:${personalInfo.email}?subject=Hello%20Harsh%20-%20Inquiry%20from%20Portfolio`}
               className={`p-2 rounded border text-xs font-mono transition-colors flex items-center space-x-1.5 ${
                 darkMode
                   ? 'border-white/10 bg-surface text-muted hover:text-text hover:border-secondary/40'
-                  : 'border-slate-300 bg-white text-slate-700 hover:text-slate-950'
+                  : 'border-stone-300 bg-white text-stone-700 hover:text-stone-950 hover:border-stone-400 shadow-sm'
               }`}
-              title="Email"
+              title="Send direct email"
             >
               <Mail size={13} />
               <span className="hidden sm:inline">Email</span>
@@ -94,7 +94,7 @@ export default function Footer({ darkMode }: FooterProps) {
               className={`p-2 rounded border transition-all cursor-pointer ${
                 darkMode
                   ? 'border-white/10 bg-surface text-secondary hover:border-secondary/40'
-                  : 'border-slate-300 bg-white text-slate-700 hover:text-slate-950 shadow-sm'
+                  : 'border-stone-300 bg-white text-stone-700 hover:text-stone-950 hover:border-stone-400 shadow-sm'
               }`}
               title="Return to top"
             >
